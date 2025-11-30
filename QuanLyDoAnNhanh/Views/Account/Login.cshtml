@@ -1,0 +1,118 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập - BabeFood";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<style>
+    .required::after {
+        content: " *";
+        color: red;
+        font-weight: bold;
+    }
+    .auth-container {
+        max-width: 450px;
+        margin: 50px auto;
+        padding: 20px;
+    }
+
+    .auth-box {
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+
+        .auth-box h1 {
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+            .form-group input:focus {
+                outline: none;
+                border-color: #ff6b6b;
+            }
+
+    .btn-submit {
+        width: 100%;
+        background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+    .error-msg {
+        background: #ffe6e6;
+        color: #d63031;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .auth-link {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+        .auth-link a {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+</style>
+
+<div class="auth-container">
+    <div class="auth-box">
+        <h1>🔐 Đăng nhập</h1>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="error-msg">@ViewBag.Error</div>
+        }
+
+        <form method="post" action="@Url.Action("Login","Account")">
+            <div class="form-group">
+                <label class="required">Tên đăng nhập</label>
+                <input type="text" name="TenDangNhap" required placeholder="Nhập tên đăng nhập">
+            </div>
+            <div class="form-group">
+                <label class="required">Mật khẩu</label>
+                <input type="password" name="MatKhau" required placeholder="Nhập mật khẩu">
+            </div>
+            <button type="submit" class="btn-submit">Đăng nhập</button>
+        </form>
+
+        <div class="auth-link">
+            Chưa có tài khoản? <a href="@Url.Action("Register","Account")">Đăng ký ngay</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,102 @@
+﻿@model QuanLyDoAnNhanh.Models.SanPham
+@{
+    ViewBag.Title = "Profile Sản Phẩm";
+    Layout = "~/Views/Shared/_LayoutPageAdmin.cshtml";
+}
+
+<style>
+    .product-card {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border: 1px solid #e9ecef;
+    }
+
+    .product-img {
+        width: 100%;
+        max-height: 300px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .product-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #2c3e50;
+    }
+
+    .badge-category {
+        background: #3498db;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+        margin-left: 8px;
+    }
+
+    .product-price {
+        font-size: 22px;
+        font-weight: 700;
+        color: #e67e22;
+    }
+
+    .action-btn {
+        min-width: 130px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="product-card">
+        <h2 class="mb-4">
+            <i class="fa-solid fa-box-open"></i> Thông Tin Sản Phẩm @Model.SanPhamID
+        </h2>
+
+        <div class="row">
+            <!-- Hình ảnh -->
+            <div class="col-md-4 text-center">
+                <img src="@Url.Content(Model.HinhAnh)"
+                     alt="@Model.TenSanPham"
+                     class="product-img" />
+            </div>
+
+            <!-- Thông tin -->
+            <div class="col-md-8">
+                <h3 class="product-title">
+                    @Model.TenSanPham
+                    <span class="badge-category">@Model.DanhMuc.TenDanhMuc</span>
+                </h3>
+
+                <p class="product-price mt-3">
+                    @String.Format("{0:N0} VNĐ", Model.DonGia)
+                </p>
+
+                <p class="mt-4"><strong>Mô tả:</strong></p>
+                <p style="font-size: 16px; line-height: 1.6;">
+                    @Model.MoTa
+                </p>
+
+                <div class="mt-4">
+                    <a href="@Url.Action("EditSanPham", "Admin", new { id = Model.SanPhamID })"
+                       class="btn btn-warning action-btn me-2">
+                        <i class="fa-solid fa-pen-to-square"></i> Sửa
+                    </a>
+
+                    <a href="@Url.Action("DeleteSanPham", "Admin", new { id = Model.SanPhamID })"
+                       class="btn btn-danger action-btn">
+                        <i class="fa-solid fa-trash"></i> Xóa
+                    </a>
+
+                    <a href="@Url.Action("SanPham", "Admin")"
+                       class="btn btn-secondary action-btn ms-2">
+                        <i class="fa-solid fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

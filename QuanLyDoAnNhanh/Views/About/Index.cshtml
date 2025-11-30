@@ -1,0 +1,338 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<style>
+    /* ===== PHẦN CHUNG ===== */
+    .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    /* ===== PHẦN GIỚI THIỆU CHÍNH ===== */
+    .intro-section {
+        background: white;
+        padding: 50px 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        margin-bottom: 40px;
+        text-align: center;
+    }
+
+    .intro-section h1 {
+        font-size: 2.5rem;
+        color: #ff6b6b;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    .intro-section p {
+        font-size: 1.1rem;
+        color: #666;
+        line-height: 1.8;
+        max-width: 800px;
+        margin: 0 auto 15px;
+    }
+
+    /* ===== PHẦN GIÁ TRỊ CỐT LÕI ===== */
+    .values-section {
+        margin-bottom: 40px;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        color: #333;
+        text-align: center;
+        margin-bottom: 40px;
+        font-weight: 700;
+    }
+
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .value-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+    }
+
+    .value-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .value-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+    }
+
+    .value-card h3 {
+        font-size: 1.3rem;
+        color: #333;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .value-card p {
+        color: #666;
+        line-height: 1.6;
+    }
+
+    /* ===== PHẦN ĐỘI NGŨ ===== */
+    .team-section {
+        background: white;
+        padding: 50px 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        margin-bottom: 40px;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .team-member {
+        text-align: center;
+    }
+
+    .member-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+        margin: 0 auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: white;
+        box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+        overflow: hidden; /* Để ảnh không tràn ra ngoài */
+    }
+
+    /* Style cho ảnh bên trong member-photo */
+    .member-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Ảnh sẽ phủ đầy và cắt phần thừa */
+    }
+
+    .member-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 5px;
+    }
+
+    .member-role {
+        font-size: 0.9rem;
+        color: #ff6b6b;
+        font-weight: 500;
+    }
+
+    /* ===== PHẦN THÔNG TIN LIÊN HỆ ===== */
+    .contact-section {
+        background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+        color: white;
+        padding: 50px 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .contact-section h2 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+        font-weight: 700;
+    }
+
+    .contact-info {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .contact-item {
+        background: rgba(255,255,255,0.15);
+        padding: 25px;
+        border-radius: 10px;
+    }
+
+    .contact-item i {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+
+    .contact-item p {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    /* ===== RESPONSIVE - MOBILE ===== */
+    @@media (max-width: 768px) {
+        .intro-section h1 {
+            font-size: 2rem;
+        }
+
+        .intro-section p {
+            font-size: 1rem;
+        }
+
+        .values-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .team-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .contact-info {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .member-photo {
+            width: 100px;
+            height: 100px;
+            font-size: 2.5rem;
+        }
+    }
+</style>
+
+<div class="about-container">
+
+    <!-- PHẦN GIỚI THIỆU CHÍNH -->
+    <div class="intro-section">
+        <h1>🍽️ Về BabeFood</h1>
+        <p>
+            Chào mừng bạn đến với <strong>BabeFood</strong> - nền tảng đặt món ăn trực tuyến
+            hàng đầu tại Việt Nam. Chúng tôi kết nối bạn với hàng nghìn nhà hàng và món ăn
+            ngon từ khắp nơi.
+        </p>
+        <p>
+            Với sứ mệnh mang đến trải nghiệm ẩm thực tuyệt vời nhất, chúng tôi cam kết
+            cung cấp dịch vụ nhanh chóng, tiện lợi và chất lượng cao nhất cho khách hàng.
+        </p>
+        <p>
+            <em>"Món ngon - Giao nhanh - Giá tốt"</em> là phương châm hoạt động của chúng tôi.
+        </p>
+    </div>
+
+    <!-- PHẦN GIÁ TRỊ CỐT LÕI -->
+    <div class="values-section">
+        <h2 class="section-title">Giá trị cốt lõi</h2>
+        <div class="values-grid">
+
+            <div class="value-card">
+                <div class="value-icon">⚡</div>
+                <h3>Giao hàng nhanh</h3>
+                <p>
+                    Đội ngũ shipper chuyên nghiệp, giao hàng trong vòng 30 phút.
+                    Món ăn luôn nóng hổi khi đến tay bạn.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">✨</div>
+                <h3>Chất lượng đảm bảo</h3>
+                <p>
+                    Hợp tác với các nhà hàng uy tín, kiểm duyệt nghiêm ngặt.
+                    Món ăn an toàn vệ sinh thực phẩm.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">💰</div>
+                <h3>Giá cả hợp lý</h3>
+                <p>
+                    Nhiều chương trình khuyến mãi hấp dẫn. Giá cả minh bạch,
+                    không phí phát sinh.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PHẦN ĐỘI NGŨ -->
+    <div class="team-section">
+        <h2 class="section-title">Đội ngũ của chúng tôi</h2>
+        <div class="team-grid">
+
+            <!-- CÁCH 1: Dùng thẻ img (Khuyên dùng) -->
+            <div class="team-member">
+                <div class="member-photo">
+                    <img src="~/Img/PI.jpg" alt="Nguyễn Xuân Nhân">
+                </div>
+                <div class="member-name">Nguyễn Xuân Nhân</div>
+                <div class="member-role">Cu li</div>
+            </div>
+            <div class="team-member">
+                <div class="member-photo">
+                    <img src="~/Img/anime.jpg" alt="Phùng Quan Quy">
+                </div>
+                <div class="member-name">Phùng Quan Quy</div>
+                <div class="member-role">Cu li</div>
+            </div>
+            <div class="team-member">
+                <div class="member-photo">
+                    <img src="~/Img/3.png" alt="Võ Xuân Trường">
+                </div>
+                <div class="member-name">Võ Xuân Trường</div>
+                <div class="member-role">Cu li</div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+    <!-- PHẦN THÔNG TIN LIÊN HỆ -->
+    <div class="contact-section">
+        <h2>Liên hệ với chúng tôi</h2>
+        <div class="contact-info">
+
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <p><strong>Hotline</strong></p>
+                <p>1900 1234</p>
+            </div>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <p><strong>Email</strong></p>
+                <p>contact@babefood.vn</p>
+            </div>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <p><strong>Địa chỉ</strong></p>
+                <p>123 Đường ABC, Quận 1, TP.HCM</p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Không cần JavaScript phức tạp cho trang này
+    // Chỉ có hiệu ứng hover trong CSS
+    console.log('Trang giới thiệu đã load');
+</script>
+

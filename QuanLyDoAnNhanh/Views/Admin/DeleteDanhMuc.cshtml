@@ -1,0 +1,21 @@
+﻿@model QuanLyDoAnNhanh.Models.DanhMuc
+@{
+    ViewBag.Title = "DeleteDanhMuc";
+    Layout = "~/Views/Shared/_LayoutPageAdmin.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4 text-center">
+        <h2 class="mb-4 text-danger"><i class="fa-solid fa-trash-can"></i> Xóa Danh Mục</h2>
+
+        <p>Bạn có chắc chắn muốn xóa danh mục: <strong>@Model.TenDanhMuc</strong> không?</p>
+
+        @using (Html.BeginForm("DeleteDanhMuc", "Admin", FormMethod.Post))
+        {
+            @Html.HiddenFor(m => m.DanhMucID)
+
+            <button class="btn btn-danger"><i class="fa-solid fa-trash-can"></i> Xóa</button>
+            <a href="@Url.Action("DanhMuc", "Admin")" class="btn btn-secondary ms-2"><i class="fa-solid fa-arrow-left"></i> Quay lại</a>
+        }
+    </div>
+</div>

@@ -1,0 +1,242 @@
+﻿@model List<QuanLyDoAnNhanh.Models.DonHang>
+@{
+    ViewBag.Title = "Đơn hàng của tôi - BabeFood";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+    var statusFilter = Request.QueryString["status"] ?? "pending";
+}
+
+<style>
+    .orders-container { max-width: 1000px; margin: 50px auto; padding: 20px; }
+    .orders-header { text-align: center; margin-bottom: 30px; }
+    .orders-header h1 { color: #ff6b6b; font-size: 2rem; }
+
+    /* Filter Tabs */
+    .filter-tabs { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); margin-bottom: 30px; }
+    .tabs-container { display: flex; gap: 10px; overflow-x: auto; }
+    .tab-item { padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.3s; white-space: nowrap; border: 2px solid #e0e0e0; color: #666; }
+    .tab-item:hover { border-color: #ff6b6b; color: #ff6b6b; }
+    .tab-item.active { background: linear-gradient(135deg, #ff6b6b, #ee5a6f); color: white; border-color: #ff6b6b; }
+    .tab-count { background: rgba(255,255,255,0.3); padding: 2px 8px; border-radius: 10px; font-size: 0.85rem; margin-left: 8px; }
+    .tab-item.active .tab-count { background: rgba(255,255,255,0.3); }
+    .tab-item:not(.active) .tab-count { background: #f0f0f0; color: #666; }
+
+    /* Order Cards */
+    .order-card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    .order-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 2px solid #f0f0f0; margin-bottom: 15px; }
+    .order-id { font-size: 1.2rem; font-weight: 700; color: #333; }
+    .order-date { color: #666; font-size: 0.95rem; }
+    .order-status { padding: 8px 20px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; }
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-success { background: #d1ecf1; color: #0c5460; }
+    .status-shipping { background: #cfe2ff; color: #084298; }
+    .status-completed { background: #d1e7dd; color: #0f5132; }
+    .status-cancelled { background: #f8d7da; color: #842029; }
+
+    .order-info { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+    .order-info-item { padding: 10px; background: #f9f9f9; border-radius: 8px; }
+    .order-info-item label { font-weight: 600; color: #666; font-size: 0.9rem; display: block; margin-bottom: 5px; }
+    .order-info-item .value { color: #333; font-size: 1rem; }
+    .order-total { font-size: 1.5rem; font-weight: 700; color: #ff6b6b; text-align: right; margin-top: 15px; }
+
+    .order-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px; padding-top: 15px; border-top: 1px solid #f0f0f0; }
+    .btn { padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: all 0.3s; border: none; cursor: pointer; }
+    .btn-detail { background: #e0e0e0; color: #333; }
+    .btn-detail:hover { background: #d0d0d0; }
+    .btn-cancel { background: #dc3545; color: white; }
+    .btn-cancel:hover { background: #c82333; transform: translateY(-2px); }
+
+    .empty-orders { text-align: center; padding: 60px 20px; background: white; border-radius: 15px; }
+    .empty-orders i { font-size: 5rem; color: #ddd; display: block; margin-bottom: 20px; }
+    .empty-orders h3 { font-size: 1.5rem; color: #666; margin-bottom: 15px; }
+    .shop-btn { display: inline-block; background: linear-gradient(135deg, #ff6b6b, #ee5a6f); color: white; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: 600; }
+
+    .alert { padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: center; }
+    .alert-success { background: #d1e7dd; color: #0f5132; }
+    .alert-error { background: #f8d7da; color: #842029; }
+
+    @@media (max-width: 768px) {
+        .tabs-container { flex-wrap: nowrap; overflow-x: scroll; }
+        .order-info { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="orders-container">
+    <div class="orders-header">
+        <h1><i class="fa-solid fa-receipt"></i> Đơn hàng của tôi</h1>
+        <p style="color: #666;">Danh sách các đơn hàng bạn đã đặt</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="fa-solid fa-circle-check"></i> @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-error">
+            <i class="fa-solid fa-circle-xmark"></i> @TempData["Error"]
+        </div>
+    }
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+        <div class="tabs-container">
+            <a href="/Order?status=pending" class="tab-item @(statusFilter == "pending" ? "active" : "")">
+                Chờ xác nhận
+                <span class="tab-count">@Model.Count(x => x.TrangThai == "Chờ xác nhận")</span>
+            </a>
+            <a href="/Order?status=confirmed" class="tab-item @(statusFilter == "confirmed" ? "active" : "")">
+                Đã xác nhận
+                <span class="tab-count">@Model.Count(x => x.TrangThai == "Đã xác nhận")</span>
+            </a>
+            <a href="/Order?status=shipping" class="tab-item @(statusFilter == "shipping" ? "active" : "")">
+                 Đang giao
+                <span class="tab-count">@Model.Count(x => x.TrangThai == "Đang giao")</span>
+            </a>
+            <a href="/Order?status=completed" class="tab-item @(statusFilter == "completed" ? "active" : "")">
+                 Đã giao
+                <span class="tab-count">@Model.Count(x => x.TrangThai == "Đã giao")</span>
+            </a>
+            <a href="/Order?status=cancelled" class="tab-item @(statusFilter == "cancelled" ? "active" : "")">
+                 Đã hủy
+                <span class="tab-count">@Model.Count(x => x.TrangThai == "Đã hủy")</span>
+            </a>
+        </div>
+    </div>
+
+    @{
+        // Lọc đơn hàng theo trạng thái
+        var filteredOrders = Model;
+            switch (statusFilter)
+            {
+                case "pending":
+                    filteredOrders = Model.Where(x => x.TrangThai == "Chờ xác nhận").ToList();
+                    break;
+                case "confirmed":
+                    filteredOrders = Model.Where(x => x.TrangThai == "Đã xác nhận").ToList();
+                    break;
+                case "shipping":
+                    filteredOrders = Model.Where(x => x.TrangThai == "Đang giao").ToList();
+                    break;
+                case "completed":
+                    filteredOrders = Model.Where(x => x.TrangThai == "Đã giao").ToList();
+                    break;
+                case "cancelled":
+                    filteredOrders = Model.Where(x => x.TrangThai == "Đã hủy").ToList();
+                    break;
+            }
+        }
+
+    @if (filteredOrders != null && filteredOrders.Count > 0)
+    {
+        foreach (var order in filteredOrders)
+        {
+            string statusClass = "";
+            string statusText = "";
+
+            switch (order.TrangThai)
+            {
+                case "Chờ xác nhận":
+                    statusClass = "status-pending";
+                    statusText = "⏳ Chờ xác nhận";
+                    break;
+                case "Đã xác nhận":
+                    statusClass = "status-success";
+                    statusText = "✅ Đã xác nhận";
+                    break;
+                case "Đang giao":
+                    statusClass = "status-shipping";
+                    statusText = "🚚 Đang giao";
+                    break;
+                case "Đã giao":
+                    statusClass = "status-completed";
+                    statusText = "✅ Đã giao";
+                    break;
+                case "Đã hủy":
+                    statusClass = "status-cancelled";
+                    statusText = "❌ Đã hủy";
+                    break;
+                default:
+                    statusClass = "status-pending";
+                    statusText = order.TrangThai;
+                    break;
+            }
+
+            <div class="order-card">
+                <div class="order-header">
+                    <div>
+                        <span class="order-id">Đơn hàng #@order.DonHangID</span>
+                        <div class="order-date">
+                            <i class="fa-solid fa-calendar"></i> @order.NgayDat.ToString("dd/MM/yyyy HH:mm")
+                        </div>
+                    </div>
+                    <span class="order-status @statusClass">@statusText</span>
+                </div>
+
+                <div class="order-info">
+                    <div class="order-info-item">
+                        <label>Địa chỉ giao hàng</label>
+                        <div class="value">@order.DiaChiGiao</div>
+                    </div>
+                    <div class="order-info-item">
+                        <label>Phương thức thanh toán</label>
+                        <div class="value">
+                            @if (order.PhuongThucThanhToan != null)
+                            {
+                                @order.PhuongThucThanhToan.TenPhuongThuc
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(order.GhiChu))
+                {
+                    <div class="order-info-item" style="margin-bottom: 15px;">
+                        <label>Ghi chú</label>
+                        <div class="value">@order.GhiChu</div>
+                    </div>
+                }
+
+                <div class="order-total">
+                    Tổng tiền: @order.TongTien.ToString("N0")đ
+                </div>
+
+                <div class="order-actions">
+                    <a href="/Order/DetailOrder/@order.DonHangID" class="btn btn-detail">
+                        <i class="fa-solid fa-eye"></i> Xem chi tiết
+                    </a>
+
+                    @if (order.TrangThai == "Chờ xác nhận")
+                    {
+                        <a href="/Checkout/CancelOrder/@order.DonHangID" class="btn btn-cancel"
+                           onclick="return confirm('Bạn có chắc muốn hủy đơn hàng này?')">
+                            <i class="fa-solid fa-times-circle"></i> Hủy đơn
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="empty-orders">
+            <i class="fa-solid fa-receipt"></i>
+            <h3>Không có đơn hàng nào!</h3>
+            <p style="color: #999; margin-bottom: 25px;">
+                @if (statusFilter != "pending")
+                {
+                    <span>Không tìm thấy đơn hàng với trạng thái này.</span>
+                }
+                else
+                {
+                    <span>Bạn chưa có đơn hàng nào. Hãy đặt hàng ngay!</span>
+                }
+            </p>
+            <a href="/Menu" class="shop-btn">
+                <i class="fa-solid fa-utensils"></i> Xem thực đơn
+            </a>
+        </div>
+    }
+</div>
