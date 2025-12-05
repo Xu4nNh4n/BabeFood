@@ -218,6 +218,8 @@
     <Content Include="Views\Admin\AddDanhMuc.cshtml" />
     <Content Include="Views\Admin\EditDanhMuc.cshtml" />
     <Content Include="Views\Admin\DeleteDanhMuc.cshtml" />
+    <Content Include="Views\Admin\DonHang.cshtml" />
+    <Content Include="Views\Admin\DetailDonHang.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

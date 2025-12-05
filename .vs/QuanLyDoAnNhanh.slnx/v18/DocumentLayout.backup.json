@@ -3,55 +3,89 @@
   "WorkspaceRootPath": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\views\\admin\\detaildonhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\admin\\detaildonhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\views\\admin\\donhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\admin\\donhang.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\quanlydoannhanh\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_LocalDB__MSSQLLocalDB/FASTFOODSHOPDB_3cce8396ed1448b995495fa42e3e7c36/True/SqlTable/dbo.DonHangChiTiets.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\models\\donhangchitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\models\\donhangchitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\views\\admin\\deletedanhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\admin\\deletedanhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\views\\admin\\editdanhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\admin\\editdanhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\views\\admin\\adddanhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\admin\\adddanhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\views\\admin\\danhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\admin\\danhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\views\\shared\\_layoutpageadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\shared\\_layoutpageadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\models\\sanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\models\\sanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\models\\donhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\quanlydoannhanh\\models\\donhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\models\\donhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\models\\danhmuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\views\\order\\detailorder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\order\\detailorder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_LocalDB__MSSQLLocalDB/FASTFOODSHOPDB_3cce8396ed1448b995495fa42e3e7c36/True/SqlTable/dbo.GioHangChiTiets.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\quanlydoannhanh\\views\\admin\\editdanhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\admin\\editdanhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\quanlydoannhanh\\views\\admin\\danhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\admin\\danhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\views\\checkout\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\checkout\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\quanlydoannhanh\\views\\admin\\adddanhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\admin\\adddanhmuc.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\quanlydoannhanh\\views\\shared\\_layoutpageadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\views\\shared\\_layoutpageadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\quanlydoannhanh\\models\\sanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\models\\sanpham.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\quanlydoannhanh\\models\\danhmuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\models\\danhmuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\models\\giohangchitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\quanlydoannhanh\\models\\giohangchitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\models\\giohangchitiet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\models\\phuongthucthanhtoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\quanlydoannhanh\\models\\phuongthucthanhtoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\models\\phuongthucthanhtoan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\models\\giohang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\quanlydoannhanh\\models\\giohang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\models\\giohang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|d:\\code\\code\\c#\\asp.net\\quanlydoannhanh\\quanlydoannhanh\\models\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\quanlydoannhanh\\models\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{415A0BD9-32D4-4596-969F-AF3FF8D00E45}|QuanLyDoAnNhanh\\QuanLyDoAnNhanh.csproj|solutionrelative:quanlydoannhanh\\models\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -120,7 +154,7 @@
         },
         {
           "DockedWidth": 194,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -136,7 +170,95 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DonHangChiTiet.cs",
+              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Models\\DonHangChiTiet.cs",
+              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Models\\DonHangChiTiet.cs",
+              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Models\\DonHangChiTiet.cs",
+              "RelativeToolTip": "QuanLyDoAnNhanh\\Models\\DonHangChiTiet.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T10:24:09.107Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "DetailDonHang.cshtml",
+              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Admin\\DetailDonHang.cshtml",
+              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Views\\Admin\\DetailDonHang.cshtml",
+              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Admin\\DetailDonHang.cshtml",
+              "RelativeToolTip": "QuanLyDoAnNhanh\\Views\\Admin\\DetailDonHang.cshtml",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAwGIAAABsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T10:15:33.153Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "dbo.DonHangChiTiets [Data]",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_LocalDB__MSSQLLocalDB/FASTFOODSHOPDB_3cce8396ed1448b995495fa42e3e7c36/True/SqlTable/dbo.DonHangChiTiets.sql",
+              "ToolTip": "dbo.DonHangChiTiets [Data]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-12-05T09:53:09.228Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Cart\\Index.cshtml",
+              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Views\\Cart\\Index.cshtml",
+              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Cart\\Index.cshtml",
+              "RelativeToolTip": "QuanLyDoAnNhanh\\Views\\Cart\\Index.cshtml",
+              "ViewState": "AgIAAJcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T09:44:56.942Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Controllers\\AdminController.cs",
+              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "QuanLyDoAnNhanh\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAEEBAAAAAAAAAAAmwF0BAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-29T18:12:10.452Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Controllers\\CartController.cs",
+              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Controllers\\CartController.cs",
+              "RelativeToolTip": "QuanLyDoAnNhanh\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAFMAAAAAAAAAAAA0wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-05T09:37:55.975Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DonHang.cshtml",
+              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Admin\\DonHang.cshtml",
+              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Views\\Admin\\DonHang.cshtml",
+              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Admin\\DonHang.cshtml",
+              "RelativeToolTip": "QuanLyDoAnNhanh\\Views\\Admin\\DonHang.cshtml",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAUwIQAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T09:32:46.312Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "DeleteDanhMuc.cshtml",
               "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Admin\\DeleteDanhMuc.cshtml",
               "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Views\\Admin\\DeleteDanhMuc.cshtml",
@@ -149,7 +271,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 11,
               "Title": "EditDanhMuc.cshtml",
               "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Admin\\EditDanhMuc.cshtml",
               "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Views\\Admin\\EditDanhMuc.cshtml",
@@ -162,7 +284,69 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 8,
+              "Title": "DonHang.cs",
+              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Models\\DonHang.cs",
+              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Models\\DonHang.cs",
+              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Models\\DonHang.cs",
+              "RelativeToolTip": "QuanLyDoAnNhanh\\Models\\DonHang.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-29T18:17:16.191Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "DetailOrder.cshtml",
+              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Order\\DetailOrder.cshtml",
+              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Views\\Order\\DetailOrder.cshtml",
+              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Order\\DetailOrder.cshtml",
+              "RelativeToolTip": "QuanLyDoAnNhanh\\Views\\Order\\DetailOrder.cshtml",
+              "ViewState": "AgIAAFoAAAAAAAAAAADwv24AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T09:45:21.583Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "dbo.GioHangChiTiets [Data]",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_LocalDB__MSSQLLocalDB/FASTFOODSHOPDB_3cce8396ed1448b995495fa42e3e7c36/True/SqlTable/dbo.GioHangChiTiets.sql",
+              "ToolTip": "dbo.GioHangChiTiets [Data]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-12-05T09:52:51.882Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "DanhMuc.cshtml",
+              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Admin\\DanhMuc.cshtml",
+              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Views\\Admin\\DanhMuc.cshtml",
+              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Admin\\DanhMuc.cshtml",
+              "RelativeToolTip": "QuanLyDoAnNhanh\\Views\\Admin\\DanhMuc.cshtml",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAAAHYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T00:47:21.604Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "OrderSuccess.cshtml",
+              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Checkout\\OrderSuccess.cshtml",
+              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Views\\Checkout\\OrderSuccess.cshtml",
+              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Checkout\\OrderSuccess.cshtml",
+              "RelativeToolTip": "QuanLyDoAnNhanh\\Views\\Checkout\\OrderSuccess.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T09:45:10.997Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
               "Title": "AddDanhMuc.cshtml",
               "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Admin\\AddDanhMuc.cshtml",
               "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Views\\Admin\\AddDanhMuc.cshtml",
@@ -175,20 +359,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "DanhMuc.cshtml",
-              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Admin\\DanhMuc.cshtml",
-              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Views\\Admin\\DanhMuc.cshtml",
-              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Admin\\DanhMuc.cshtml",
-              "RelativeToolTip": "QuanLyDoAnNhanh\\Views\\Admin\\DanhMuc.cshtml",
-              "ViewState": "AgIAAFcAAAAAAAAAAAAAAGkAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-30T00:47:21.604Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 15,
               "Title": "_LayoutPageAdmin.cshtml",
               "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Views\\Shared\\_LayoutPageAdmin.cshtml",
               "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Views\\Shared\\_LayoutPageAdmin.cshtml",
@@ -201,20 +372,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AdminController.cs",
-              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Controllers\\AdminController.cs",
-              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Controllers\\AdminController.cs",
-              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Controllers\\AdminController.cs",
-              "RelativeToolTip": "QuanLyDoAnNhanh\\Controllers\\AdminController.cs",
-              "ViewState": "AgIAAPAAAAAAAAAAAAA6wP8AAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-29T18:12:10.452Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 16,
               "Title": "SanPham.cs",
               "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Models\\SanPham.cs",
               "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Models\\SanPham.cs",
@@ -227,7 +385,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 18,
               "Title": "GioHangChiTiet.cs",
               "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Models\\GioHangChiTiet.cs",
               "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Models\\GioHangChiTiet.cs",
@@ -240,7 +398,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 17,
               "Title": "DanhMuc.cs",
               "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Models\\DanhMuc.cs",
               "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Models\\DanhMuc.cs",
@@ -253,20 +411,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "DonHang.cs",
-              "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Models\\DonHang.cs",
-              "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Models\\DonHang.cs",
-              "ToolTip": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Models\\DonHang.cs",
-              "RelativeToolTip": "QuanLyDoAnNhanh\\Models\\DonHang.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-29T18:17:16.191Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 19,
               "Title": "PhuongThucThanhToan.cs",
               "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Models\\PhuongThucThanhToan.cs",
               "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Models\\PhuongThucThanhToan.cs",
@@ -279,7 +424,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 20,
               "Title": "GioHang.cs",
               "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Models\\GioHang.cs",
               "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Models\\GioHang.cs",
@@ -292,7 +437,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 21,
               "Title": "Account.cs",
               "DocumentMoniker": "D:\\Code\\code\\C#\\ASP.NET\\QuanLyDoAnNhanh\\QuanLyDoAnNhanh\\Models\\Account.cs",
               "RelativeDocumentMoniker": "QuanLyDoAnNhanh\\Models\\Account.cs",
