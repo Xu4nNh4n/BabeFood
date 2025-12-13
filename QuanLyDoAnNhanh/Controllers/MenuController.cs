@@ -11,7 +11,7 @@ namespace QuanLyDoAnNhanh.Controllers
     {
         QuanLyDBContext db = new QuanLyDBContext();
         // GET: Menu
-        public ActionResult Index(string sortOrder)
+        public ActionResult Index(string sortOrder, int page = 1, int pageSize = 9)
         {
             var allSP = db.SanPhams.Include("DanhMuc").ToList();
             ViewBag.CurrentID = null;
@@ -35,9 +35,14 @@ namespace QuanLyDoAnNhanh.Controllers
                     break;
                 
             }
+            int totalItems = db.SanPhams.Count();
+            int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = totalPages;
             ViewBag.CurrentSort = sortOrder;
             ViewBag.DanhMuc = db.DanhMucs.ToList();
-            return View(allSP);
+            var result = allSP.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+            return View(result);
         }
         public ActionResult Detail(int id)
         {

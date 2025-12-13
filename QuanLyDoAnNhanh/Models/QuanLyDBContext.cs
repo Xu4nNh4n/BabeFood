@@ -19,5 +19,6 @@ namespace QuanLyDoAnNhanh.Models
         public DbSet<DonHangChiTiet> DonHangChiTiets { get; set; }
 
         public DbSet<PhuongThucThanhToan> PhuongThucThanhToans { get; set; }
+        public DbSet<ResetPasswordToken> ResetPasswordTokens { get; set; }
     }
 }

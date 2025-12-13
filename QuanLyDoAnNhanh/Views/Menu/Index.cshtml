@@ -25,7 +25,7 @@
         height: fit-content;
         position: sticky;
         top: 100px;
-        overflow: hidden;
+        /* overflow: hidden;  <-- BỎ DÒNG NÀY */
     }
 
         .sidebar h2 {
@@ -403,7 +403,37 @@
         .category-link {
             border-radius: 6px;
         }
+
     }
+    .pagination {
+        display: flex;
+        justify-content: center;
+        margin-top: 35px;
+        gap: 8px;
+    }
+
+        .pagination a, .pagination span {
+            padding: 10px 16px;
+            border: 1px solid #ddd;
+            background: white;
+            color: #333;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+            .pagination a:hover {
+                background: #E4002B;
+                color: white;
+                border-color: #E4002B;
+            }
+
+        .pagination .active {
+            background: #E4002B;
+            color: white;
+            border-color: #E4002B;
+        }
 </style>
 
 <div class="menu-container">
@@ -474,7 +504,7 @@
                                 <p class="dish-description">@item.MoTa</p>
                                 <div class="dish-footer">
                                     <div>
-                                        <span class="dish-price">@item.DonGia</span>
+                                        <span class="dish-price">@item.DonGia.Value.ToString("N0") VNĐ</span>
                                     </div>
                                     <a class="add-btn btn" href="@Url.Action("addCart", "Cart", new {ID = item.SanPhamID})">
                                         <i class="fa-solid fa-cart-plus"></i> Thêm
@@ -493,7 +523,43 @@
                 </div>
             }
         </div>
-
+        <div class="pagination">
+            @if (ViewBag.TotalPages > 1)
+            {
+                int current = ViewBag.CurrentPage;
+                int total = ViewBag.TotalPages;
+               <!-- Previous -->
+                if (current > 1)
+                {
+                    <a href="@Url.Action("Index", new { page = current - 1, sortOrder = ViewBag.CurrentSort })">«</a>
+                }
+                else
+                {
+                    <span>«</span>
+                }
+                <!-- Page buttons -->
+                for (int i = 1; i <= total; i++)
+                {
+                    if (i == current)
+                    {
+                        <span class="active">@i</span>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Index", new { page = i, sortOrder = ViewBag.CurrentSort })">@i</a>
+                    }
+                }
+                <!-- Next -->
+                if (current < total)
+                {
+                    <a href="@Url.Action("Index", new { page = current + 1, sortOrder = ViewBag.CurrentSort })">»</a>
+                }
+                else
+                {
+                    <span>»</span>
+                }
+            }
+        </div>
     </main>
 
 </div>

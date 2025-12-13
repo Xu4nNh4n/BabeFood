@@ -1,0 +1,95 @@
+﻿@model List<QuanLyDoAnNhanh.Models.YearlyRevenue>
+@{
+    ViewBag.Title = "Thống kê theo năm";
+}
+<div class="card shadow-sm p-4">
+    <h2 class="mb-4"><i class="fa-solid fa-calendar"></i> Thống kê doanh thu theo năm</h2>
+
+    <div><canvas id="yearlyChart" style="height: 400px;"></canvas></div>
+
+    <table class="table table-striped mt-4">
+        <thead>
+            <tr>
+                <th>Năm</th>
+                <th class="text-end">Doanh thu</th>
+                <th class="text-center">Số đơn</th>
+                <th class="text-end">TB/đơn</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var avgPerOrder = item.OrderCount > 0 ? item.Revenue / item.OrderCount : 0;
+                <tr>
+                    <td><strong>Năm @item.Year</strong></td>
+                    <td class="text-end"><strong>@item.Revenue.ToString("N0")đ</strong></td>
+                    <td class="text-center">@item.OrderCount đơn</td>
+                    <td class="text-end">@avgPerOrder.ToString("N0")đ</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr class="table-success">
+                <td><strong>TỔNG CỘNG</strong></td>
+                <td class="text-end"><strong>@Model.Sum(x => x.Revenue).ToString("N0")đ</strong></td>
+                <td class="text-center"><strong>@Model.Sum(x => x.OrderCount) đơn</strong></td>
+                <td class="text-end">
+                    <strong>@((Model.Sum(x => x.OrderCount) > 0 ? Model.Sum(x => x.Revenue) / Model.Sum(x => x.OrderCount) : 0).ToString("N0"))đ</strong>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <a href="@Url.Action("", "AdminStatistics")" class="btn btn-secondary mt-3">
+        <i class="fa-solid fa-arrow-left"></i> Quay lại
+    </a>
+</div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('yearlyChart').getContext('2d');
+        const data = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Select(m => new { year = m.Year, revenue = m.Revenue })));
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: data.map(d => d.year),
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: data.map(d => d.revenue),
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return 'Doanh thu: ' + context.parsed.y.toLocaleString('vi-VN') + 'đ';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString('vi-VN') + 'đ';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+

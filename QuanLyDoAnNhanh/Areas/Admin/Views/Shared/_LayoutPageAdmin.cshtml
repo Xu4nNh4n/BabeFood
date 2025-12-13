@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Admin BabeFood</title>
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; }
+
+        /* Sidebar */
+        .admin-sidebar { width: 260px; height: 100vh; background: linear-gradient(180deg, #2c3e50, #34495e); position: fixed; left: 0; top: 0; color: white; overflow-y: auto; z-index: 1000; transition: all 0.3s; }
+        .sidebar-header { padding: 25px 20px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .sidebar-header h2 { color: #ff6b6b; font-size: 1.5rem; margin-bottom: 5px; }
+        .sidebar-header p { color: #95a5a6; font-size: 0.85rem; }
+
+        .sidebar-menu { padding: 20px 0; }
+        .menu-section-title { padding: 15px 20px 10px; color: #95a5a6; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .sidebar-menu a { display: flex; align-items: center; padding: 15px 20px; color: #ecf0f1; text-decoration: none; transition: all 0.3s; position: relative; }
+        .sidebar-menu a:hover { background: rgba(255,255,255,0.1); padding-left: 25px; }
+        .sidebar-menu a.active { background: linear-gradient(90deg, #ff6b6b, #ee5a6f); border-left: 4px solid #fff; }
+        .sidebar-menu a i { width: 25px; margin-right: 15px; font-size: 1.1rem; }
+        .menu-badge { margin-left: auto; background: #e74c3c; padding: 3px 8px; border-radius: 10px; font-size: 0.75rem; }
+
+        /* Main Content */
+        .admin-main { margin-left: 260px; min-height: 100vh; transition: all 0.3s; }
+
+        /* Top Bar */
+        .admin-topbar { background: white; padding: 20px 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; }
+        .topbar-left h1 { font-size: 1.5rem; color: #2c3e50; margin: 0; }
+        .topbar-left p { color: #7f8c8d; font-size: 0.9rem; }
+        .topbar-right { display: flex; align-items: center; gap: 20px; }
+        .topbar-icon { width: 40px; height: 40px; background: #ecf0f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; position: relative; }
+        .topbar-icon:hover { background: #ff6b6b; color: white; }
+        .topbar-icon .badge { position: absolute; top: -5px; right: -5px; background: #e74c3c; color: white; width: 18px; height: 18px; border-radius: 50%; font-size: 0.7rem; display: flex; align-items: center; justify-content: center; }
+        .user-info { display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 8px 15px; border-radius: 25px; transition: all 0.3s; }
+        .user-info:hover { background: #ecf0f1; }
+        .user-avatar { width: 40px; height: 40px; background: linear-gradient(135deg, #ff6b6b, #ee5a6f); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; }
+        .user-details span { display: block; }
+        .user-name { font-weight: 600; color: #2c3e50; }
+        .user-role { font-size: 0.8rem; color: #95a5a6; }
+
+        /* Content Area */
+        .admin-content { padding: 30px; }
+
+        /* Mobile Toggle */
+        .sidebar-toggle { display: none; position: fixed; top: 20px; left: 20px; width: 40px; height: 40px; background: #2c3e50; border-radius: 5px; color: white; border: none; cursor: pointer; z-index: 1001; }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .admin-sidebar { transform: translateX(-100%); }
+            .admin-sidebar.active { transform: translateX(0); }
+            .admin-main { margin-left: 0; }
+            .sidebar-toggle { display: flex; align-items: center; justify-content: center; }
+            .topbar-left h1 { font-size: 1.2rem; }
+            .user-details { display: none; }
+        }
+
+        /* Scrollbar */
+        .admin-sidebar::-webkit-scrollbar { width: 6px; }
+        .admin-sidebar::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+        .admin-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Toggle (Mobile) -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-header">
+            <h2><i class="fa-solid fa-utensils"></i> BabeFood</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-section-title">TỔNG QUAN</div>
+            <a href="/Admin/AdminHome" class="@(Request.Path == "/Admin/AdminHome" ? "active" : "")">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+            </a>
+
+            <div class="menu-section-title">QUẢN LÝ</div>
+            <a href="/Admin/AdminProducts" class="@(Request.Path.Contains("/Admin/AdminProducts") ? "active" : "")">
+                <i class="fa-solid fa-bowl-food"></i>
+                <span>Sản phẩm</span>
+            </a>
+            <a href="/Admin/AdminCategories" class="@(Request.Path.Contains("/Admin/AdminCategories") ? "active" : "")">
+                <i class="fa-solid fa-list"></i>
+                <span>Danh mục</span>
+            </a>
+            <a href="/Admin/AdminOrders" class="@(Request.Path.Contains("/Admin/AdminOrders") ? "active" : "")">
+                <i class="fa-solid fa-receipt"></i>
+                <span>Đơn hàng</span>
+                @{
+                    var pendingCount = 0; // Có thể lấy từ ViewBag
+                }
+                @if (pendingCount > 0)
+                {
+                    <span class="menu-badge">@pendingCount</span>
+                }
+            </a>
+
+            <div class="menu-section-title">HỆ THỐNG</div>
+            <a href="/Admin/AdminAccounts" class="@(Request.Path.Contains("/Admin/AdminAccounts") ? "active" : "")">
+                <i class="fa-solid fa-users-gear"></i>
+                <span>Tài khoản</span>
+            </a>
+            <a href="/Admin/AdminStatistics" class="@(Request.Path.Contains("/Admin/AdminStatistics") ? "active" : "")">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Thống kê</span>
+            </a>
+            <a href="/Admin/AdminAccounts/ChangePassword" class="@(Request.Path.Contains("/Admin/AdminAccounts/ChangePassword") ? "active" : "")">
+                <i class="fa-solid fa-gear"></i>
+                <span>Đổi mật khẩu</span>
+            </a>
+
+            <div style="padding: 20px; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 20px;">
+                <a href="/" style="color: #95a5a6; font-size: 0.9rem;">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Về trang chủ</span>
+                </a>
+            </div>
+            <div style="padding: 0 20px 20px;">
+                <a href="/Account/Logout" style="color: #e74c3c; font-size: 0.9rem;">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Đăng xuất</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+        <!-- Top Bar -->
+        <div class="admin-topbar">
+            <div class="topbar-left">
+                <h1>@ViewBag.Title</h1>
+                <p>@DateTime.Now.ToString("dddd, dd/MM/yyyy")</p>
+            </div>
+            <div class="topbar-right">
+                <div class="user-info">
+                    <div class="user-avatar">@(Session["HoTen"]?.ToString().Substring(0, 1).ToUpper() ?? "A")</div>
+                    <div class="user-details">
+                        <span class="user-name">@Session["HoTen"]</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="admin-content">
+            @RenderSection("Scripts", required: false)
+            @RenderBody()
+        </div>
+    </div>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('adminSidebar').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

@@ -155,11 +155,11 @@
                 </div>
                 <div class="product-info">
                     <div class="product-name">@item.SanPham.TenSanPham</div>
-                    <div class="product-price">Đơn giá: @item.DonGia.ToString("N0")đ</div>
+                    <div class="product-price">Đơn giá: @item.DonGia.ToString("N0") VNĐ</div>
                     <div class="product-quantity">Số lượng: x @item.SoLuong</div>
                 </div>
                 <div class="product-total">
-                    @item.ThanhTien.ToString("N0")đ
+                    @item.ThanhTien.ToString("N0") VNĐ
                 </div>
             </div>
         }
@@ -171,19 +171,13 @@
 
         <div class="summary-row">
             <span>Tạm tính (@Model.Sum(x => x.SoLuong) món)</span>
-            <span>@tongTien.ToString("N0")đ</span>
+            <span>@tongTien.ToString("N0") VNĐ</span>
         </div>
-
-        <div class="summary-row">
-            <span>Phí giao hàng</span>
-            <span>15.000đ</span>
-        </div>
-
         <div class="summary-divider"></div>
 
         <div class="summary-row summary-total">
             <span>Tổng cộng</span>
-            <span>@donHang.TongTien.ToString("N0")đ</span>
+            <span>@donHang.TongTien.ToString("N0") VNĐ</span>
         </div>
 
         <!-- Actions -->

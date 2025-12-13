@@ -1,0 +1,132 @@
+﻿@model QuanLyDoAnNhanh.Models.SanPham
+@{
+    ViewBag.Title = "Sửa sản phẩm";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h2 class="mb-3">Chỉnh sửa sản phẩm</h2>
+
+        @using (Html.BeginForm("Edit", "AdminProducts", new {area = "Admin"} ,FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.HiddenFor(m => m.SanPhamID)
+            <div class="row">
+                <div class="col-md-8">
+
+                    <!-- Tên sản phẩm -->
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.TenSanPham, "Tên sản phẩm")
+                        @Html.TextBoxFor(m => m.TenSanPham, new { @class = "form-control" })
+                    </div>
+
+                    <!-- Danh mục -->
+                    <div class="mb-3">
+                        @Html.Label("Danh mục")
+                        @Html.DropDownList("DanhMucID",
+                            new SelectList(ViewBag.DanhMuc, "DanhMucID", "TenDanhMuc", Model.DanhMucID),
+                            "-- Chọn danh mục --",
+                            new { @class = "form-select" })
+                    </div>
+
+                    <!-- Giá -->
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.DonGia, "Giá (VNĐ)")
+                        @Html.TextBoxFor(m => m.DonGia, new { @class = "form-control", type = "number", min = "0" })
+                    </div>
+
+                    <!-- Mô tả -->
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.MoTa, "Mô tả")
+                        @Html.TextAreaFor(m => m.MoTa, new { @class = "form-control", rows = 4 })
+                    </div>
+
+                </div>
+
+                <!-- Ảnh -->
+                <div class="col-md-4 text-center">
+                    <label class="fw-bold">Chọn kiểu ảnh</label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="ImageType" value="link" checked onclick="toggleImageInput()" />
+                        <label class="form-check-label">Dùng link ảnh</label>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="ImageType" value="file" onclick="toggleImageInput()" />
+                        <label class="form-check-label">Tải ảnh lên</label>
+                    </div>
+
+                    <!-- Upload file -->
+                    <div class="mb-3" id="fileInputDiv" style="display:none;">
+                        <label for="imageFile" class="form-label">Upload hình ảnh</label>
+                        <input type="file" id="imageFile" name="imageFile" class="form-control" onchange="previewImage()" />
+                    </div>
+
+                    <!-- Link ảnh -->
+                    <div class="mb-3" id="urlInputDiv">
+                        <label for="imageUrl" class="form-label">Nhập link hình ảnh</label>
+                        <input type="text" id="imageUrl" name="imageUrl" class="form-control"
+                               value="@Model.HinhAnh" oninput="previewImage()" />
+                    </div>
+
+                    <!-- Preview -->
+                    <img id="preview" src="@Url.Content(Model.HinhAnh ?? "~/Img/default.jpg")"
+                         class="img-fluid rounded border"
+                         style="max-height:250px; object-fit:cover;" />
+                </div>
+            </div>
+
+            <hr />
+
+            <button class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Lưu</button>
+            <a href="@Url.Action("","AdminProducts")" class="btn btn-secondary ms-2">
+                <i class="fa-solid fa-arrow-left"></i> Quay lại
+            </a>
+        }
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+function toggleImageInput() {
+    const type = document.querySelector('input[name="ImageType"]:checked').value;
+    const fileDiv = document.getElementById('fileInputDiv');
+    const urlDiv = document.getElementById('urlInputDiv');
+    const preview = document.getElementById('preview');
+
+    if (type === 'file') {
+        fileDiv.style.display = 'block';
+        urlDiv.style.display = 'none';
+        preview.src = '@Url.Content("~/Img/default.jpg")';
+    } else {
+        fileDiv.style.display = 'none';
+        urlDiv.style.display = 'block';
+        preview.src = document.getElementById('imageUrl').value || '@Url.Content("~/Img/default.jpg")';
+    }
+}
+
+function previewImage() {
+    const type = document.querySelector('input[name="ImageType"]:checked').value;
+    const preview = document.getElementById('preview');
+
+    if (type === 'file') {
+        const fileInput = document.getElementById('imageFile');
+        if (fileInput.files && fileInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) { preview.src = e.target.result; };
+            reader.readAsDataURL(fileInput.files[0]);
+        } else {
+            preview.src = '@Url.Content("~/Img/default.jpg")';
+        }
+    } else {
+        const url = document.getElementById('imageUrl').value;
+        preview.src = url || '@Url.Content("~/Img/default.jpg")';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', toggleImageInput);
+    </script>
+}
+
+

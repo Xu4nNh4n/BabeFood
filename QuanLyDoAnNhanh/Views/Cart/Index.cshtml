@@ -159,14 +159,14 @@
                 decimal TongDonGiaSanPham = item.DonGia * item.SoLuong;
             <div class="summary-row">
                 <span>@item.SanPham.TenSanPham</span>
-                <span>@TongDonGiaSanPham</span>
+                <span>@TongDonGiaSanPham.ToString("N0") VNĐ</span>
             </div>
             }
 
             <!-- TỔNG CỘNG -->
             <div class="summary-total">
                 <span>Tổng cộng</span>
-                <span>@tongTien</span>
+                <span>@tongTien.ToString("N0") VNĐ</span>
             </div>
 
             <!-- NÚT THANH TOÁN -->

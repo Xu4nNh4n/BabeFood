@@ -1,0 +1,100 @@
+﻿@model List<QuanLyDoAnNhanh.Models.Account>
+@{
+    ViewBag.Title = "Quản lý tài khoản";
+}
+
+<style>
+    .account-table {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .table {
+        margin-top: 20px;
+    }
+
+    .role-badge {
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .role-admin {
+        background: #ff6b6b;
+        color: white;
+    }
+
+    .role-customer {
+        background: #3498db;
+        color: white;
+    }
+
+    .btn-action {
+        margin: 0 3px;
+    }
+</style>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="account-table">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2><i class="fa-solid fa-users"></i> Quản lý tài khoản</h2>
+        <a href="@Url.Action("CreateTK")" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Tạo tài khoản mới
+        </a>
+    </div>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên đăng nhập</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>Vai trò</th>
+                <th>Số ĐT</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var account in Model)
+            {
+                <tr>
+                    <td>@account.AccountID</td>
+                    <td><strong>@account.TenDangNhap</strong></td>
+                    <td>@account.HoTen</td>
+                    <td>@account.Email</td>
+                    <td>
+                        <span class="role-badge @(account.VaiTro == "Admin" ? "role-admin" : "role-customer")">
+                            @account.VaiTro
+                        </span>
+                    </td>
+                    <td>@account.SoDienThoai</td>
+                    <td>
+                        <a href="@Url.Action("Details", "AdminAccounts" ,new { id = account.AccountID })" class="btn btn-sm btn-info btn-action" title="Chi tiết">
+                            <i class="fa-solid fa-eye"></i>
+                        </a>
+                        <a href="@Url.Action("Edit", "AdminAccounts",new { id = account.AccountID })" class="btn btn-sm btn-warning btn-action" title="Sửa">
+                            <i class="fa-solid fa-edit"></i>
+                        </a>
+                        <a href="@Url.Action("Delete", "AdminAccounts",new { id = account.AccountID })" class="btn btn-sm btn-danger btn-action" title="Xóa">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+

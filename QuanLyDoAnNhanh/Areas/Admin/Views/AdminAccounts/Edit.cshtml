@@ -1,0 +1,61 @@
+﻿@model QuanLyDoAnNhanh.Models.Account
+@{
+    ViewBag.Title = "Chỉnh sửa tài khoản";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h2 class="mb-4"><i class="fa-solid fa-user-edit"></i> Chỉnh sửa tài khoản #@Model.AccountID</h2>
+
+        @using (Html.BeginForm("Edit", "AdminAccounts",new {area = "Admin"}, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.AccountID)
+            @Html.HiddenFor(m => m.TenDangNhap)
+            @Html.HiddenFor(m => m.MatKhau)
+
+            <div class="mb-3">
+                <label>Tên đăng nhập</label>
+                <input type="text" class="form-control" value="@Model.TenDangNhap" disabled />
+                <small class="text-muted">Không thể thay đổi tên đăng nhập</small>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Họ tên *</label>
+                    @Html.TextBoxFor(m => m.HoTen, new { @class = "form-control", required = "required" })
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Email *</label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", required = "required" })
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Số điện thoại</label>
+                    @Html.TextBoxFor(m => m.SoDienThoai, new { @class = "form-control" })
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Vai trò *</label>
+                    @Html.DropDownListFor(m => m.VaiTro,
+                        new SelectList(new[] { "Customer", "Admin" }, Model.VaiTro),
+                        new { @class = "form-select", required = "required" })
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Địa chỉ</label>
+                @Html.TextBoxFor(m => m.DiaChi, new { @class = "form-control" })
+            </div>
+
+            <button type="submit" class="btn btn-warning">
+                <i class="fa-solid fa-save"></i> Lưu thay đổi
+            </button>
+            <a href="@Url.Action("", "AdminAccounts")" class="btn btn-secondary ms-2">
+                <i class="fa-solid fa-arrow-left"></i> Quay lại
+            </a>
+        }
+    </div>
+</div>
+

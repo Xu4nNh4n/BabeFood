@@ -14,6 +14,21 @@
             padding: 0;
             box-sizing: border-box;
         }
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-wrapper {
+            flex: 1;
+        }
+
+        
+
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -337,6 +352,81 @@
         .icon-link.dropdown-toggle {
             cursor: pointer;
         }
+        .footer {
+            background: #222;
+            color: #ddd;
+            padding: 60px 20px 20px;
+            margin-top: 50px;
+            border-radius: 25px 25px 0 0;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.15);
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+
+        .footer-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-social a {
+            display: inline-block;
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-align: center;
+            line-height: 38px;
+            font-size: 1rem;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+            .footer-social a:hover {
+                background: #ff6b6b;
+                transform: translateY(-4px);
+            }
+
+        .footer-title {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links li,
+        .footer-contact li {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+            .footer-links a:hover {
+                color: #ff6b6b;
+                padding-left: 5px;
+            }
+
+        .footer-contact li {
+            color: #ddd;
+            font-size: 0.95rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 15px 0 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
     </style>
 </head>
 <body>
@@ -418,6 +508,14 @@
                                         <i class="fa-solid fa-key me-2"></i>Đổi mật khẩu
                                     </a>
                                 </li>
+                                @if (Session["VaiTro"] != null && Session["VaiTro"].ToString() == "Admin")
+                                {
+                                    <li>
+                                        <a class="dropdown-item" href="@Url.Action("","AdminHome", new {area = "Admin"})">
+                                            <i class="fa-solid fa-laptop me-2"></i>Về lại Admin
+                                        </a>
+                                    </li>
+                                }
                                 <li><hr class="dropdown-divider"></li>
                                 <li>
                                     <a class="dropdown-item text-danger" href="/Account/Logout">
@@ -438,21 +536,21 @@
                     }
 
                     <!-- Giỏ hàng -->
-                <li class="nav-item">
-                    <a href="/Cart" class="icon-link" title="Giỏ hàng" style="text-decoration: none; color: inherit">
-                        <i class="fa-solid fa-cart-shopping" style="text-decoration: none; color: inherit"></i>
-                        @if (Session["CartCount"] != null && (int)Session["CartCount"] > 0)
-                        {
-                            <span class="cart-badge" style="text-decoration: none; color: inherit">@Session["CartCount"]</span>
-                        }
-                    </a>
-                </li>
+                    <li class="nav-item">
+                        <a href="/Cart" class="icon-link" title="Giỏ hàng" style="text-decoration: none; color: inherit">
+                            <i class="fa-solid fa-cart-shopping" style="text-decoration: none; color: inherit"></i>
+                            @if (Session["CartCount"] != null && (int)Session["CartCount"] > 0)
+                            {
+                                <span class="cart-badge" style="text-decoration: none; color: inherit">@Session["CartCount"]</span>
+                            }
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div class="main-content">
+    <div class="main-wrapper">
         @RenderBody()
     </div>
 
@@ -504,5 +602,65 @@
             }
         });
     </script>
+
+    <footer class="footer mt-5 ">
+        <div class="container">
+            <div class="row">
+
+                <!-- Cột 1: Logo + mô tả -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3 class="footer-logo">
+                        <i class="fa-solid fa-utensils me-2"></i>BabeFood
+                    </h3>
+                    <p class="footer-desc">
+                        BabeFood mang đến hương vị tuyệt vời và trải nghiệm ẩm thực tốt nhất cho bạn.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Cột 2: Điều hướng nhanh -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Điều hướng</h5>
+                    <ul class="footer-links">
+                        <li><a href="/">Trang chủ</a></li>
+                        <li><a href="/Menu/Index">Thực đơn</a></li>
+                        <li><a href="/About/Index">Giới thiệu</a></li>
+                        <li><a href="/Contact/Index">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cột 3: Hỗ trợ -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Hỗ trợ</h5>
+                    <ul class="footer-links">
+                        <li><a href="/Account/Login">Đăng nhập</a></li>
+                        <li><a href="/Order">Theo dõi đơn hàng</a></li>
+                        <li><a href="#">Chính sách giao hàng</a></li>
+                        <li><a href="#">Điều khoản dịch vụ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cột 4: Thông tin liên hệ -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="footer-title">Liên hệ</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fa-solid fa-location-dot me-2"></i>TP. Hồ Chí Minh</li>
+                        <li><i class="fa-solid fa-phone me-2"></i>0123 456 789</li>
+                        <li><i class="fa-solid fa-envelope me-2"></i>babefood@gmail.com</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 BabeFood. All rights reserved.
+        </div>
+    </footer>
 </body>
 </html>

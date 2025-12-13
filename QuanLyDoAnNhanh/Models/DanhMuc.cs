@@ -10,6 +10,7 @@ namespace QuanLyDoAnNhanh.Models
     {
         [Key]
         public int DanhMucID { get; set; }
+        [Required(ErrorMessage = "Tên danh mục không được để trống!")]
         public string TenDanhMuc { get; set; }
     }
 }
