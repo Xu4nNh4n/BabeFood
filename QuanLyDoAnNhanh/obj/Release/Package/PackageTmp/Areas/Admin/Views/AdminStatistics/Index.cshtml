@@ -1,0 +1,189 @@
+﻿
+@{
+    ViewBag.Title = "Thống kê doanh thu";
+}
+
+<style>
+    .stat-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+
+    .stat-value {
+        font-size: 2.2rem;
+        font-weight: 700;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+    }
+
+    .stat-change {
+        font-size: 0.9rem;
+        margin-top: 10px;
+    }
+
+        .stat-change.up {
+            color: #27ae60;
+        }
+
+        .stat-change.down {
+            color: #e74c3c;
+        }
+
+    .chart-card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+</style>
+
+<div class="row">
+    <h2 class="mb-4"><i class="fa-solid fa-chart-line"></i> Thống kê doanh thu tổng quan</h2>
+</div>
+
+<!-- Stats Cards -->
+<div class="row">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Tổng doanh thu</div>
+            <div class="stat-value text-success">@ViewBag.TongDoanhThu.ToString("N0")đ</div>
+            <div class="stat-change up">
+                <i class="fa-solid fa-arrow-up"></i> Tất cả thời gian
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Tổng đơn hàng</div>
+            <div class="stat-value text-primary">@ViewBag.TongDonHang</div>
+            <div class="stat-change">
+                <strong>@ViewBag.TongDonHoanThanh</strong> đơn hoàn thành
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Doanh thu TB/đơn</div>
+            <div class="stat-value text-info">@ViewBag.DoanhThuTrungBinh.ToString("N0")đ</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-label">Doanh thu tháng này</div>
+            <div class="stat-value text-warning">@ViewBag.DoanhThuThangNay.ToString("N0")đ</div>
+            <div class="stat-change @(ViewBag.PercentTangTruong >= 0 ? "up" : "down")">
+                <i class="fa-solid fa-arrow-@(ViewBag.PercentTangTruong >= 0 ? "up" : "down")"></i>
+                @Math.Abs(ViewBag.PercentTangTruong).ToString("0.00")% so với tháng trước
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="chart-card">
+    <h4 class="mb-4">Biểu đồ doanh thu năm @DateTime.Now.Year</h4>
+
+    <div style="height: 400px;">
+        <canvas id="revenueChart"></canvas>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="stat-card text-center">
+            <h5 class="mb-3">Xem chi tiết</h5>
+            <a href="@Url.Action("ByMonth")" class="btn btn-primary btn-lg me-2">
+                <i class="fa-solid fa-calendar-days"></i> Thống kê theo tháng
+            </a>
+            <a href="@Url.Action("ByYear")" class="btn btn-secondary btn-lg">
+                <i class="fa-solid fa-calendar"></i> Thống kê theo năm
+            </a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card">
+            <h5 class="mb-3">So sánh tháng gần đây</h5>
+            <table class="table">
+                <tr>
+                    <td><strong>Tháng này:</strong></td>
+                    <td class="text-end"><strong>@ViewBag.DoanhThuThangNay.ToString("N0")đ</strong></td>
+                </tr>
+                <tr>
+                    <td>Tháng trước:</td>
+                    <td class="text-end">@ViewBag.DoanhThuThangTruoc.ToString("N0")đ</td>
+                </tr>
+                <tr>
+                    <td><strong>Chênh lệch:</strong></td>
+                    <td class="text-end">
+                        <span class="@(ViewBag.PercentTangTruong >= 0 ? "text-success" : "text-danger")">
+                            <strong>@((ViewBag.DoanhThuThangNay - ViewBag.DoanhThuThangTruoc).ToString("N0"))đ</strong>
+                        </span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Lấy dữ liệu từ API
+        fetch('/Admin/AdminStatistics/GetMonthlyData?year=@DateTime.Now.Year')
+            .then(response => response.json())
+            .then(data => {
+                const ctx = document.getElementById('revenueChart').getContext('2d');
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: data.map(d => d.month),
+                        datasets: [{
+                            label: 'Doanh thu (VNĐ)',
+                            data: data.map(d => d.revenue),
+                            borderColor: '#ff6b6b',
+                            backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Doanh thu: ' + context.parsed.y.toLocaleString('vi-VN') + 'đ';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return value.toLocaleString('vi-VN') + 'đ';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+    </script>
+}
+

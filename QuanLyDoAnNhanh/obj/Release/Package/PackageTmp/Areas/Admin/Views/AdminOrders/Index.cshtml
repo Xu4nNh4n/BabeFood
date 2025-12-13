@@ -1,0 +1,315 @@
+﻿
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+}
+
+<style>
+    .recent-orders {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .data-table th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .data-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .search-form {
+        margin-bottom: 20px;
+    }
+
+    .search-input-group {
+        display: flex;
+        gap: 10px;
+        max-width: 600px;
+    }
+
+    .search-input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: #3498db;
+    }
+
+    .btn-search {
+        padding: 10px 20px;
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .btn-search:hover {
+        background: #2980b9;
+    }
+
+    .btn-reset {
+        padding: 10px 20px;
+        background: #95a5a6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .btn-reset:hover {
+        background: #7f8c8d;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .page-btn {
+        padding: 8px 15px;
+        border: 2px solid #e0e0e0;
+        background: white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #555;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .page-btn:hover {
+        border-color: #3498db;
+        color: #3498db;
+    }
+
+    .page-btn.active {
+        background: #3498db;
+        border-color: #3498db;
+        color: white;
+    }
+
+    .page-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .page-info {
+        color: #666;
+        font-weight: 500;
+    }
+
+    @@media (max-width: 768px) {
+        .search-input-group {
+            max-width: 100%;
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="recent-orders">
+    <div class="section-header">
+        <h3 class="chart-title">
+            <i class="fa-solid fa-receipt"></i> Đơn hàng
+        </h3>
+    </div>
+
+    <!-- Search Form -->
+    <form class="search-form" method="get" action="/Admin/AdminOrders/Index">
+        <div class="search-input-group">
+            <input type="text" 
+                   name="search" 
+                   class="search-input" 
+                   placeholder="Tìm kiếm theo mã đơn, tên khách hàng, địa chỉ, trạng thái..."
+                   value="@ViewBag.SearchQuery">
+            <button type="submit" class="btn-search">
+                <i class="fa-solid fa-search"></i> Tìm kiếm
+            </button>
+            <a href="/Admin/AdminOrders/Index" class="btn-reset">
+                <i class="fa-solid fa-rotate-left"></i> Reset
+            </a>
+        </div>
+    </form>
+
+    @if (ViewBag.TotalItems != null)
+    {
+        <p class="page-info">Hiển thị @Model.Count / @ViewBag.TotalItems đơn hàng</p>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped data-table">
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.DonHangID</td>
+                        <td>@item.KhachHang.HoTen</td>
+                        <td>@item.NgayDat.ToString("dd/MM/yyyy")</td>
+                        <td>@item.TongTien.ToString("N0") đ</td>
+                        <td>
+                            <select class="form-control form-control-sm update-status" data-id="@item.DonHangID">
+                                <!-- Trạng thái hiện tại -->
+                                <option value="@item.TrangThai" selected>@item.TrangThai</option>
+
+                                @if (item.TrangThai == "Chờ xác nhận")
+                                {
+                                    <option value="Đã xác nhận">Đã xác nhận</option>
+                                }
+
+                                @if (item.TrangThai == "Đã xác nhận")
+                                {
+                                    <option value="Đang giao hàng">Đang giao hàng</option>
+                                    <option value="Đã hủy">Đã hủy</option>
+                                }
+
+                                @if (item.TrangThai == "Đang giao hàng")
+                                {
+                                    <option value="Đã giao">Đã giao</option>
+                                    <option value="Đã hủy">Đã hủy</option>
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            @Html.ActionLink("Chi tiết", "Detail", "AdminOrders", new { id = item.DonHangID }, new { @class = "btn btn-primary btn-sm" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    @if (ViewBag.TotalPages != null && ViewBag.TotalPages > 1)
+    {
+        <div class="pagination">
+            @if (ViewBag.CurrentPage > 1)
+            {
+                <a href="@Url.Action("Index", new { search = ViewBag.SearchQuery, page = ViewBag.CurrentPage - 1 })" 
+                   class="page-btn">
+                    <i class="fa-solid fa-chevron-left"></i> Trước
+                </a>
+            }
+            else
+            {
+                <button class="page-btn" disabled>
+                    <i class="fa-solid fa-chevron-left"></i> Trước
+                </button>
+            }
+
+            @{
+                int currentPage = ViewBag.CurrentPage;
+                int totalPages = ViewBag.TotalPages;
+                int startPage = Math.Max(1, currentPage - 2);
+                int endPage = Math.Min(totalPages, currentPage + 2);
+            }
+
+            @for (int i = startPage; i <= endPage; i++)
+            {
+                if (i == currentPage)
+                {
+                    <span class="page-btn active">@i</span>
+                }
+                else
+                {
+                    <a href="@Url.Action("Index", new { search = ViewBag.SearchQuery, page = i })" 
+                       class="page-btn">@i</a>
+                }
+            }
+
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+                <a href="@Url.Action("Index", new { search = ViewBag.SearchQuery, page = ViewBag.CurrentPage + 1 })" 
+                   class="page-btn">
+                    Sau <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            }
+            else
+            {
+                <button class="page-btn" disabled>
+                    Sau <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            }
+        </div>
+    }
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(".update-status").change(function () {
+        var id = $(this).data("id");
+        var newStatus = $(this).val();
+
+        $.ajax({
+            url: '@Url.Action("UpdateTrangThai", "AdminOrders")',
+            type: 'POST',
+            data: {
+                id: id,
+                trangThai: newStatus
+            },
+            success: function (res) {
+                if (res.success) {
+                    alert("Đã lưu trạng thái!");
+                    setTimeout(() => location.reload(), 300);
+                } else {
+                    alert("Lỗi: " + res.message);
+                    setTimeout(() => location.reload(), 300);
+                }
+            },
+            error: function () {
+                alert("Không thể kết nối server!");
+                setTimeout(() => location.reload(), 300);
+            }
+        });
+    });
+</script>

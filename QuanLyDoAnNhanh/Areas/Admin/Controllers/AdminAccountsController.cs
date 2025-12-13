@@ -215,9 +215,42 @@ namespace QuanLyDoAnNhanh.Areas.Admin.Controllers
                     return RedirectToAction("Index");
                 }
 
-                db.Accounts.Remove(account);
-                db.SaveChanges();
-                TempData["Success"] = "Xóa tài khoản thành công!";
+                try
+                {
+                    // Xóa tất cả giỏ hàng của tài khoản này
+                    var gioHangs = db.GioHangs.Where(x => x.AccountID == id).ToList();
+                    foreach (var gioHang in gioHangs)
+                    {
+                        // Xóa chi tiết giỏ hàng trước
+                        var chiTiets = db.GioHangChiTiets.Where(x => x.GioHangID == gioHang.GioHangID).ToList();
+                        db.GioHangChiTiets.RemoveRange(chiTiets);
+                        
+                        // Xóa giỏ hàng
+                        db.GioHangs.Remove(gioHang);
+                    }
+
+                    // Xóa tất cả đơn hàng của tài khoản này (nếu có)
+                    var donHangs = db.DonHangs.Where(x => x.AccountID == id).ToList();
+                    foreach (var donHang in donHangs)
+                    {
+                        // Xóa chi tiết đơn hàng trước
+                        var chiTiets = db.DonHangChiTiets.Where(x => x.DonHangID == donHang.DonHangID).ToList();
+                        db.DonHangChiTiets.RemoveRange(chiTiets);
+                        
+                        // Xóa đơn hàng
+                        db.DonHangs.Remove(donHang);
+                    }
+
+                    // Cuối cùng xóa tài khoản
+                    db.Accounts.Remove(account);
+                    db.SaveChanges();
+                    
+                    TempData["Success"] = "Xóa tài khoản thành công!";
+                }
+                catch (Exception ex)
+                {
+                    TempData["Error"] = "Lỗi khi xóa tài khoản: " + ex.Message;
+                }
             }
 
             return RedirectToAction("Index");

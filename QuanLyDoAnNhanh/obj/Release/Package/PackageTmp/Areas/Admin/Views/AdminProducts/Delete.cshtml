@@ -1,0 +1,70 @@
+﻿@model QuanLyDoAnNhanh.Models.SanPham
+
+@{
+    ViewBag.Title = "Xóa sản phẩm";
+}
+
+<style>
+    .card {
+        border-radius: 15px;
+        border: 1px solid #f1f1f1;
+    }
+
+    h2 i {
+        margin-right: 10px;
+    }
+
+    .btn-danger {
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 8px;
+    }
+
+    .btn-secondary {
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 8px;
+    }
+</style>
+
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+        <h2 class="mb-4 text-danger"><i class="fa-solid fa-triangle-exclamation"></i> Xóa Sản Phẩm</h2>
+
+        <div class="row">
+            <!-- Ảnh sản phẩm -->
+            <div class="col-md-4 text-center">
+                <img src="@Url.Content(Model.HinhAnh ?? "~/Img/default.jpg")"
+                     alt="@Model.TenSanPham"
+                     class="img-fluid rounded border"
+                     style="max-height: 250px; object-fit: cover;" />
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="col-md-8">
+                <h3>@Model.TenSanPham</h3>
+                <p><strong>Mã sản phẩm:</strong> @Model.SanPhamID</p>
+                <p><strong>Danh mục:</strong> @Model.DanhMuc.TenDanhMuc</p>
+                <p><strong>Giá:</strong> @String.Format("{0:N0} VNĐ", Model.DonGia)</p>
+                <p><strong>Mô tả:</strong></p>
+                <p>@Model.MoTa</p>
+
+                <div class="mt-4">
+                    @using (Html.BeginForm("Delete", "AdminProducts", new {area = "Admin"} ,FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.SanPhamID)
+                        <button type="submit" class="btn btn-danger me-2">
+                            <i class="fa-solid fa-trash-can"></i> Xác nhận xóa
+                        </button>
+                        <a href="@Url.Action("", "AdminProducts")" class="btn btn-secondary">
+                            <i class="fa-solid fa-arrow-left"></i> Hủy
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
