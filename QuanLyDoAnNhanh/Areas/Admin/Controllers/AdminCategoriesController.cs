@@ -15,14 +15,45 @@ namespace QuanLyDoAnNhanh.Areas.Admin.Controllers
         }
         QuanLyDBContext db = new QuanLyDBContext();
         // GET: Admin/Categories
-        public ActionResult Index()
+        public ActionResult Index(string search, int page = 1)
         {
             var AccountID = GetAccountID();
             if (AccountID == null || (string)Session["VaiTro"] != "Admin")
             {
                 return RedirectToAction("Login", "Account", new { area = "" });
             }
-            List<DanhMuc> danhmucs = db.DanhMucs.ToList();
+
+            // Lấy danh sách danh mục
+            var query = db.DanhMucs.AsQueryable();
+
+            // Tìm kiếm
+            if (!string.IsNullOrEmpty(search))
+            {
+                search = search.Trim();
+                query = query.Where(dm => dm.TenDanhMuc.Contains(search));
+            }
+
+            // Phân trang
+            int pageSize = 10;
+            int totalItems = query.Count();
+            int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+
+            // Đảm bảo page hợp lệ
+            if (page < 1) page = 1;
+            if (page > totalPages && totalPages > 0) page = totalPages;
+
+            var danhmucs = query
+                .OrderBy(dm => dm.DanhMucID)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            // Truyền thông tin phân trang qua ViewBag
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = totalPages;
+            ViewBag.TotalItems = totalItems;
+            ViewBag.SearchQuery = search;
+
             return View(danhmucs);
         }
         public ActionResult Create()

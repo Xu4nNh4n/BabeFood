@@ -85,5 +85,10 @@ namespace QuanLyDoAnNhanh.Controllers
 
             return View("Index", products);
         }
+        public ActionResult ProductAjax()
+        {
+            ViewBag.DanhMuc = db.DanhMucs.ToList();
+            return View();
+        }
     }
 }

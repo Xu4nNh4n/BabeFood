@@ -2,9 +2,6 @@
 @{
     ViewBag.Title = "Giỏ hàng - BabeFood";
     Layout = "~/Views/Shared/_LayoutPage1.cshtml";
-
-    
-
 }
 
 <style>
@@ -125,14 +122,29 @@
                             <h3 class="item-name">@item.SanPham.TenSanPham</h3>
                             <p class="item-price">@item.DonGia.ToString("N0")đ</p>
                             <div class="item-quantity">
-                                <a href="/Cart/Decrease/@item.SanPhamID" class="qty-btn">-</a>
+                                @using (Html.BeginForm("Decrease", "Cart", FormMethod.Post, new { style = "display:inline;" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.SanPhamID" />
+                                    <button type="submit" class="qty-btn">-</button>
+                                }
                                 <input type="text" class="qty-input" value="@item.SoLuong" readonly>
-                                <a href="/Cart/Increase/@item.SanPhamID" class="qty-btn">+</a>
+                                @using (Html.BeginForm("Increase", "Cart", FormMethod.Post, new { style = "display:inline;" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.SanPhamID" />
+                                    <button type="submit" class="qty-btn">+</button>
+                                }
                             </div>
                         </div>
-                        <a href="/Cart/Remove/@item.SanPhamID" class="remove-btn" title="Xóa">
-                            <i class="fa-solid fa-trash"></i>
-                        </a>
+                        @using (Html.BeginForm("Remove", "Cart", FormMethod.Post, new { style = "display:inline;" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.SanPhamID" />
+                            <button type="submit" class="remove-btn" title="Xóa">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        }
                     </div>
                 }
             }
@@ -143,7 +155,7 @@
                     <h3>Giỏ hàng trống!</h3>
                     <p>Bạn chưa có món nào trong giỏ hàng</p>
                     <a href="/Menu" class="shop-btn">
-                        <i class="fa-solid fa-utensils me-2"></i>Xem thực đơn
+                        <i class="fa-solid fa-drumstick-bite me-2"></i>Xem thực đơn
                     </a>
                 </div>
             }

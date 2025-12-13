@@ -86,7 +86,7 @@
 
             <div class="menu-section-title">QUẢN LÝ</div>
             <a href="/Admin/AdminProducts" class="@(Request.Path.Contains("/Admin/AdminProducts") ? "active" : "")">
-                <i class="fa-solid fa-bowl-food"></i>
+                <i class="fa-solid fa-drumstick-bite"></i>
                 <span>Sản phẩm</span>
             </a>
             <a href="/Admin/AdminCategories" class="@(Request.Path.Contains("/Admin/AdminCategories") ? "active" : "")">
@@ -106,7 +106,7 @@
             </a>
 
             <div class="menu-section-title">HỆ THỐNG</div>
-            <a href="/Admin/AdminAccounts" class="@(Request.Path.Contains("/Admin/AdminAccounts") ? "active" : "")">
+            <a href="/Admin/AdminAccounts" class="@(Request.Path.Contains("/Admin/AdminAccounts") && !Request.Path.Contains("/ChangePassword") ? "active" : "")">
                 <i class="fa-solid fa-users-gear"></i>
                 <span>Tài khoản</span>
             </a>
@@ -114,7 +114,7 @@
                 <i class="fa-solid fa-chart-line"></i>
                 <span>Thống kê</span>
             </a>
-            <a href="/Admin/AdminAccounts/ChangePassword" class="@(Request.Path.Contains("/Admin/AdminAccounts/ChangePassword") ? "active" : "")">
+            <a href="/Admin/AdminAccounts/ChangePassword" class="@(Request.Path.Contains("/ChangePassword") ? "active" : "")">
                 <i class="fa-solid fa-gear"></i>
                 <span>Đổi mật khẩu</span>
             </a>

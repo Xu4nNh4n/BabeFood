@@ -38,48 +38,52 @@
     <form method="post" action="/Checkout/PlaceOrder">
         <div class="checkout-layout">
             <!-- Form thông tin -->
-            <div class="form-group">
-                <label>Họ tên người nhận</label>
-                <input type="text" name="HoTen"
-                       value="@account.HoTen"
-                       required
-                       oninvalid="this.setCustomValidity('Vui lòng nhập họ tên')"
-                       oninput="setCustomValidity('')">
-            </div>
+            <div class="checkout-form">
+                <h2 class="section-title">Thông tin giao hàng</h2>
+                
+                <div class="form-group">
+                    <label>Họ tên người nhận</label>
+                    <input type="text" name="HoTen"
+                           value="@account.HoTen"
+                           required
+                           oninvalid="this.setCustomValidity('Vui lòng nhập họ tên')"
+                           oninput="setCustomValidity('')">
+                </div>
 
-            <div class="form-group">
-                <label>Số điện thoại</label>
-                <input type="text" name="SoDienThoai"
-                       value="@account.SoDienThoai"
-                       required
-                       oninvalid="this.setCustomValidity('Vui lòng nhập số điện thoại')"
-                       oninput="setCustomValidity('')">
-            </div>
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="text" name="SoDienThoai"
+                           value="@account.SoDienThoai"
+                           required
+                           oninvalid="this.setCustomValidity('Vui lòng nhập số điện thoại')"
+                           oninput="setCustomValidity('')">
+                </div>
 
-            <div class="form-group">
-                <label>Địa chỉ giao hàng</label>
-                <textarea name="DiaChiGiao" rows="3"
-                          required
-                          oninvalid="this.setCustomValidity('Vui lòng nhập địa chỉ giao hàng')"
-                          oninput="setCustomValidity('')">@account.DiaChi</textarea>
-            </div>
+                <div class="form-group">
+                    <label>Địa chỉ giao hàng</label>
+                    <textarea name="DiaChiGiao" rows="3"
+                              required
+                              oninvalid="this.setCustomValidity('Vui lòng nhập địa chỉ giao hàng')"
+                              oninput="setCustomValidity('')">@account.DiaChi</textarea>
+                </div>
 
-            <div class="form-group">
-                <label>Phương thức thanh toán</label>
-                <select name="PhuongThucThanhToanID"
-                        required
-                        oninvalid="this.setCustomValidity('Vui lòng chọn phương thức thanh toán')"
-                        oninput="setCustomValidity('')">
-                    @foreach (var pt in ViewBag.PhuongThucThanhToans as List<QuanLyDoAnNhanh.Models.PhuongThucThanhToan>)
-                    {
-                        <option value="@pt.PhuongThucThanhToanID">@pt.TenPhuongThuc</option>
-                    }
-                </select>
-            </div>
+                <div class="form-group">
+                    <label>Phương thức thanh toán</label>
+                    <select name="PhuongThucThanhToanID"
+                            required
+                            oninvalid="this.setCustomValidity('Vui lòng chọn phương thức thanh toán')"
+                            oninput="setCustomValidity('')">
+                        @foreach (var pt in ViewBag.PhuongThucThanhToans as List<QuanLyDoAnNhanh.Models.PhuongThucThanhToan>)
+                        {
+                            <option value="@pt.PhuongThucThanhToanID">@pt.TenPhuongThuc</option>
+                        }
+                    </select>
+                </div>
 
-            <div class="form-group">
-                <label>Ghi chú (tùy chọn)</label>
-                <textarea name="GhiChu" rows="3" placeholder="Ví dụ: Giao trước 18h..."></textarea>
+                <div class="form-group">
+                    <label>Ghi chú (tùy chọn)</label>
+                    <textarea name="GhiChu" rows="3" placeholder="Ví dụ: Giao trước 18h..."></textarea>
+                </div>
             </div>
 
             <!-- Tóm tắt đơn hàng -->

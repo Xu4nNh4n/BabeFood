@@ -448,7 +448,6 @@
             <!-- Tất cả món -->
             <li class="category-item">
                 <a href="/Menu" class="category-link @(ViewBag.CurrentID == null ? "active" : "")">
-                    <span class="category-icon">🍽️</span>
                     <span>Tất cả món</span>
                 </a>
             </li>
@@ -459,7 +458,6 @@
 
                 <li class="category-item">
                     <a href="/Menu/Category/@item.DanhMucID" class="category-link">
-                        <span class="category-icon">🍜</span>
                         <span>@item.TenDanhMuc</span>
                     </a>
                 </li>
@@ -518,7 +516,7 @@
             else
             {
                 <div class="no-dishes">
-                    <i class="fa-solid fa-utensils"></i>
+                    <i class="fa-solid fa-drumstick-bite"></i>
                     <p>Chưa có món ăn nào</p>
                 </div>
             }

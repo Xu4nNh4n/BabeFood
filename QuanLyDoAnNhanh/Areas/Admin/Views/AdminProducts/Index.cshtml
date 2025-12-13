@@ -73,20 +73,164 @@
         color: white;
     }
 
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
     .button {
         border-radius: 15px;
         border: 2px solid blue;
         padding: 10px 20px;
         font-size: 16px;
         font-weight: 600;
-        margin-left: 1275px
+        white-space: nowrap;
+    }
+
+    .search-form {
+        margin-bottom: 20px;
+    }
+
+    .search-input-group {
+        display: flex;
+        gap: 10px;
+        max-width: 500px;
+    }
+
+    .search-input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: #3498db;
+    }
+
+    .btn-search {
+        padding: 10px 20px;
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .btn-search:hover {
+        background: #2980b9;
+    }
+
+    .btn-reset {
+        padding: 10px 20px;
+        background: #95a5a6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .btn-reset:hover {
+        background: #7f8c8d;
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .page-btn {
+        padding: 8px 15px;
+        border: 2px solid #e0e0e0;
+        background: white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #555;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .page-btn:hover {
+        border-color: #3498db;
+        color: #3498db;
+    }
+
+    .page-btn.active {
+        background: #3498db;
+        border-color: #3498db;
+        color: white;
+    }
+
+    .page-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .page-info {
+        color: #666;
+        font-weight: 500;
+    }
+
+    @@media (max-width: 768px) {
+        .section-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .button {
+            width: 100%;
+            text-align: center;
+        }
+
+        .search-input-group {
+            max-width: 100%;
+            flex-direction: column;
+        }
     }
 </style>
 <div class="recent-orders">
-    <h3 class="chart-title" style="margin-bottom: 20px;">
-        <i class="fa-solid fa-clock-rotate-left"></i> Sản Phẩm
+    <div class="section-header">
+        <h3 class="chart-title">
+            <i class="fa-solid fa-clock-rotate-left"></i> Sản Phẩm
+        </h3>
         <a href="/Admin/AdminProducts/Create" class="btn btn-primary button">Thêm sản phẩm</a>
-    </h3>
+    </div>
+
+    <!-- Search Form -->
+    <form class="search-form" method="get" action="/Admin/AdminProducts/Index">
+        <div class="search-input-group">
+            <input type="text" 
+                   name="search" 
+                   class="search-input" 
+                   placeholder="Tìm kiếm theo tên, mô tả, danh mục..."
+                   value="@ViewBag.SearchQuery">
+            <button type="submit" class="btn-search">
+                <i class="fa-solid fa-search"></i> Tìm kiếm
+            </button>
+            <a href="/Admin/AdminProducts/Index" class="btn-reset">
+                <i class="fa-solid fa-rotate-left"></i> Reset
+            </a>
+        </div>
+    </form>
+
+    @if (ViewBag.TotalItems != null)
+    {
+        <p class="page-info">Hiển thị @Model.Count / @ViewBag.TotalItems sản phẩm</p>
+    }
+
     <div class="table-responsive">
         <table class="data-table">
             <thead>
@@ -123,5 +267,62 @@
             </tbody>
         </table>
     </div>
+
+    <!-- Pagination -->
+    @if (ViewBag.TotalPages != null && ViewBag.TotalPages > 1)
+    {
+        <div class="pagination">
+            <!-- Previous Button -->
+            @if (ViewBag.CurrentPage > 1)
+            {
+                <a href="@Url.Action("Index", new { search = ViewBag.SearchQuery, page = ViewBag.CurrentPage - 1 })" 
+                   class="page-btn">
+                    <i class="fa-solid fa-chevron-left"></i> Trước
+                </a>
+            }
+            else
+            {
+                <button class="page-btn" disabled>
+                    <i class="fa-solid fa-chevron-left"></i> Trước
+                </button>
+            }
+
+            <!-- Page Numbers -->
+            @{
+                int currentPage = ViewBag.CurrentPage;
+                int totalPages = ViewBag.TotalPages;
+                int startPage = Math.Max(1, currentPage - 2);
+                int endPage = Math.Min(totalPages, currentPage + 2);
+            }
+
+            @for (int i = startPage; i <= endPage; i++)
+            {
+                if (i == currentPage)
+                {
+                    <span class="page-btn active">@i</span>
+                }
+                else
+                {
+                    <a href="@Url.Action("Index", new { search = ViewBag.SearchQuery, page = i })" 
+                       class="page-btn">@i</a>
+                }
+            }
+
+            <!-- Next Button -->
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+                <a href="@Url.Action("Index", new { search = ViewBag.SearchQuery, page = ViewBag.CurrentPage + 1 })" 
+                   class="page-btn">
+                    Sau <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            }
+            else
+            {
+                <button class="page-btn" disabled>
+                    Sau <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            }
+        </div>
+    }
 </div>
 

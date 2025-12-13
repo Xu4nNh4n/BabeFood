@@ -1,4 +1,5 @@
 ﻿using QuanLyDoAnNhanh.Models;
+using QuanLyDoAnNhanh.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,8 +31,10 @@ namespace QuanLyDoAnNhanh.Controllers
         [HttpPost]
         public ActionResult Login(string TenDangNhap, string MatKhau)
         {
-            var account = db.Accounts.FirstOrDefault(a => a.TenDangNhap == TenDangNhap && a.MatKhau == MatKhau);
-            if (account != null)
+            var account = db.Accounts.FirstOrDefault(a => a.TenDangNhap == TenDangNhap);
+            
+            // Kiểm tra tên đăng nhập và xác thực mật khẩu bằng hash
+            if (account != null && PasswordHelper.VerifyPassword(MatKhau, account.MatKhau))
             {
                 Session["AccountID"] = account.AccountID;
                 Session["HoTen"] = account.HoTen;
@@ -100,6 +103,9 @@ namespace QuanLyDoAnNhanh.Controllers
                 ViewBag.Error = "Mật khẩu và xác nhận mật khẩu không khớp";
                 return View(tk);
             }
+            
+            // Hash mật khẩu trước khi lưu
+            tk.MatKhau = PasswordHelper.HashPassword(tk.MatKhau);
             tk.VaiTro = "Customer";
             db.Accounts.Add(tk);
             db.SaveChanges();
@@ -161,7 +167,9 @@ namespace QuanLyDoAnNhanh.Controllers
             var accountID = (int?)Session["AccountID"];
             if (accountID == null) return RedirectToAction("Login", "Account");
             var account = db.Accounts.Find(accountID);
-            if (account.MatKhau != MatKhauCu)
+            
+            // Xác thực mật khẩu cũ bằng hash
+            if (!PasswordHelper.VerifyPassword(MatKhauCu, account.MatKhau))
             {
                 ViewBag.Error = "Mật khẩu cũ không đúng";
                 return View();
@@ -171,7 +179,9 @@ namespace QuanLyDoAnNhanh.Controllers
                 ViewBag.Error = "Mật khẩu mới không khớp!";
                 return View();
             }
-            account.MatKhau = MatKhauMoi;
+            
+            // Hash mật khẩu mới trước khi lưu
+            account.MatKhau = PasswordHelper.HashPassword(MatKhauMoi);
             db.SaveChanges();
             ViewBag.Success = "Đổi mật khẩu thành công!";
             return View();
@@ -279,7 +289,8 @@ namespace QuanLyDoAnNhanh.Controllers
             int userId = (int)Session["UserID"];
             var user = db.Accounts.Find(userId);
 
-            user.MatKhau = Password;
+            // Hash mật khẩu mới trước khi lưu
+            user.MatKhau = PasswordHelper.HashPassword(Password);
             db.SaveChanges();
 
             return RedirectToAction("Login");

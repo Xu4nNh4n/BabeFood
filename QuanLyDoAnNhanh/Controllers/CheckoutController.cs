@@ -63,6 +63,19 @@ namespace QuanLyDoAnNhanh.Controllers
             var accountID = GetAccountID();
             if (accountID == null) return RedirectToAction("Login", "Account");
 
+            // INPUT VALIDATION
+            if (string.IsNullOrWhiteSpace(DiaChiGiao))
+            {
+                TempData["Error"] = "Vui lòng nhập địa chỉ giao hàng!";
+                return RedirectToAction("Index");
+            }
+            
+            if (DiaChiGiao.Length < 10)
+            {
+                TempData["Error"] = "Địa chỉ quá ngắn! Vui lòng nhập đầy đủ thông tin.";
+                return RedirectToAction("Index");
+            }
+
             // Lấy giỏ hàng
             var gioHang = db.GioHangs.FirstOrDefault(x => x.AccountID == accountID);
             if (gioHang == null)
@@ -82,9 +95,8 @@ namespace QuanLyDoAnNhanh.Controllers
             }
 
             // Tính tổng tiền
-            decimal tongTien = items.Sum(x => x.DonGia * x.SoLuong);
-            decimal phiGiaoHang = 15000;
-            decimal tongCong = tongTien + phiGiaoHang;
+            decimal tongTien = items.Sum(x => x.DonGia * x.SoLuong); 
+            decimal tongCong = tongTien;
 
             // Tạo đơn hàng
             var donHang = new DonHang
@@ -129,8 +141,18 @@ namespace QuanLyDoAnNhanh.Controllers
         // Trang đặt hàng thành công
         public ActionResult OrderSuccess(int id)
         {
-            var donHang = db.DonHangs.Find(id);
-            if (donHang == null) return HttpNotFound();
+            var accountID = GetAccountID();
+            if (accountID == null) return RedirectToAction("Login", "Account");
+            
+            // SECURITY FIX: Check order ownership
+            var donHang = db.DonHangs.FirstOrDefault(x => 
+                x.DonHangID == id && x.AccountID == accountID);
+            
+            if (donHang == null)
+            {
+                TempData["Error"] = "Đơn hàng không tồn tại hoặc bạn không có quyền xem!";
+                return RedirectToAction("Index", "Order");
+            }
 
             var chiTiets = db.DonHangChiTiets
                 .Where(x => x.DonHangID == id)

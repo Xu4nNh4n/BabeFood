@@ -48,11 +48,24 @@ namespace QuanLyDoAnNhanh.Controllers
             var accountID = GetAccountID();
 
             // Nếu chưa đăng nhập, lưu URL hiện tại và chuyển sang đăng nhập
-            if (accountID == null)  // ← Giờ có thể check null
+            if (accountID == null)
             {
                 TempData["ReturnUrl"] = Request.UrlReferrer?.ToString();
                 TempData["Message"] = "Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng!";
                 return RedirectToAction("Login", "Account");
+            }
+
+            // INPUT VALIDATION: Quantity limits
+            if (quantity <= 0)
+            {
+                TempData["Error"] = "Số lượng không hợp lệ!";
+                return Redirect(Request.UrlReferrer?.ToString() ?? "/Menu");
+            }
+            
+            if (quantity > 100)
+            {
+                TempData["Error"] = "Số lượng tối đa là 100!";
+                return Redirect(Request.UrlReferrer?.ToString() ?? "/Menu");
             }
 
             var sanPham = db.SanPhams.Find(id);
@@ -68,6 +81,13 @@ namespace QuanLyDoAnNhanh.Controllers
             {
                 // Đã có -> tăng số lượng
                 item.SoLuong += quantity;
+                
+                // Check max quantity
+                if (item.SoLuong > 100)
+                {
+                    TempData["Error"] = "Số lượng trong giỏ vượt quá 100!";
+                    return Redirect(Request.UrlReferrer?.ToString() ?? "/Menu");
+                }
             }
             else
             {
@@ -92,6 +112,8 @@ namespace QuanLyDoAnNhanh.Controllers
         }
 
         // Tăng số lượng
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Increase(int id)
         {
             var accountID = GetAccountID();
@@ -103,14 +125,23 @@ namespace QuanLyDoAnNhanh.Controllers
 
             if (item != null)
             {
-                item.SoLuong++;
-                db.SaveChanges();
-                UpdateCartCount(accountID.Value);
+                if (item.SoLuong >= 100)
+                {
+                    TempData["Error"] = "Số lượng tối đa là 100!";
+                }
+                else
+                {
+                    item.SoLuong++;
+                    db.SaveChanges();
+                    UpdateCartCount(accountID.Value);
+                }
             }
             return RedirectToAction("Index");
         }
 
         // Giảm số lượng
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Decrease(int id)
         {
             var accountID = GetAccountID();
@@ -134,6 +165,8 @@ namespace QuanLyDoAnNhanh.Controllers
         }
 
         // Xóa sản phẩm
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Remove(int id)
         {
             var accountID = GetAccountID();
@@ -154,6 +187,8 @@ namespace QuanLyDoAnNhanh.Controllers
         }
 
         // Xóa toàn bộ giỏ hàng
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Clear()
         {
             var accountID = GetAccountID();

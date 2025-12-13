@@ -1,4 +1,5 @@
 ﻿using QuanLyDoAnNhanh.Models;
+using QuanLyDoAnNhanh.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,16 +16,48 @@ namespace QuanLyDoAnNhanh.Areas.Admin.Controllers
         }
         QuanLyDBContext db = new QuanLyDBContext();
         // GET: Admin/AdminAccounts
-        public ActionResult Index()
+        public ActionResult Index(string search, int page = 1)
         {
             var AccountID = GetAccountID();
             if (AccountID == null || (string)Session["VaiTro"] != "Admin")
             {
                 return RedirectToAction("Login", "Account", new { area = "" });
-
             }
 
-            var accounts = db.Accounts.OrderByDescending(x => x.AccountID).ToList();
+            // Lấy danh sách tài khoản
+            var query = db.Accounts.AsQueryable();
+
+            // Tìm kiếm
+            if (!string.IsNullOrEmpty(search))
+            {
+                search = search.Trim();
+                query = query.Where(acc => acc.HoTen.Contains(search) ||
+                                          acc.Email.Contains(search) ||
+                                          acc.TenDangNhap.Contains(search) ||
+                                          (acc.SoDienThoai != null && acc.SoDienThoai.Contains(search)));
+            }
+
+            // Sắp xếp và phân trang
+            int pageSize = 10;
+            var orderedQuery = query.OrderByDescending(x => x.AccountID);
+            int totalItems = orderedQuery.Count();
+            int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+
+            // Đảm bảo page hợp lệ
+            if (page < 1) page = 1;
+            if (page > totalPages && totalPages > 0) page = totalPages;
+
+            var accounts = orderedQuery
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            // Truyền thông tin phân trang qua ViewBag
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = totalPages;
+            ViewBag.TotalItems = totalItems;
+            ViewBag.SearchQuery = search;
+
             return View(accounts);
         }
 
@@ -84,6 +117,9 @@ namespace QuanLyDoAnNhanh.Areas.Admin.Controllers
             {
                 account.VaiTro = "Customer";
             }
+
+            // Hash mật khẩu trước khi lưu
+            account.MatKhau = PasswordHelper.HashPassword(account.MatKhau);
 
             db.Accounts.Add(account);
             db.SaveChanges();
@@ -253,7 +289,9 @@ namespace QuanLyDoAnNhanh.Areas.Admin.Controllers
             if (accountID == null) return RedirectToAction("Login", "Account", new { area = "" });
 
             var account = db.Accounts.Find(accountID);
-            if (account.MatKhau != MatKhauCu)
+            
+            // Xác thực mật khẩu cũ bằng hash
+            if (!PasswordHelper.VerifyPassword(MatKhauCu, account.MatKhau))
             {
                 ViewBag.Error = "Mật khẩu cũ không đúng";
                 return View();
@@ -263,9 +301,26 @@ namespace QuanLyDoAnNhanh.Areas.Admin.Controllers
                 ViewBag.Error = "Mật khẩu mới không khớp!";
                 return View();
             }
-            account.MatKhau = MatKhauMoi;
-            db.SaveChanges();
-            ViewBag.Success = "Đổi mật khẩu thành công!";
+            
+            try
+            {
+                // Hash mật khẩu mới
+                string hashedPassword = PasswordHelper.HashPassword(MatKhauMoi);
+                
+                // Chỉ update MatKhau field, không validate các field khác
+                account.MatKhau = hashedPassword;
+                db.Entry(account).Property(x => x.MatKhau).IsModified = true;
+                db.Configuration.ValidateOnSaveEnabled = false; // Tắt validation
+                db.SaveChanges();
+                db.Configuration.ValidateOnSaveEnabled = true; // Bật lại validation
+                
+                ViewBag.Success = "Đổi mật khẩu thành công!";
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Error = "Lỗi: " + ex.Message;
+            }
+            
             return View();
         }
     }

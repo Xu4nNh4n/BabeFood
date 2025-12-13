@@ -20,7 +20,7 @@ namespace QuanLyDoAnNhanh.Models
         [MinLength(4, ErrorMessage = "Tên đăng nhập phải có ít nhất 4 ký tự!")]
         public string TenDangNhap { get; set; }
         [Required(ErrorMessage = "Mật khẩu không được để trống!")]
-        [MinLength(6, ErrorMessage = "Mật khẩu phải có ít nhất 6 ký tự!")]
+        [StringLength(100, MinimumLength = 6, ErrorMessage = "Mật khẩu phải có từ 6-100 ký tự!")]
         public string MatKhau { get; set; }
         [Required(ErrorMessage = "Email không được để trống!")]
         [EmailAddress(ErrorMessage = "Email không hợp lệ!")]

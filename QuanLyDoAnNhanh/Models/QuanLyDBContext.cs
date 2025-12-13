@@ -7,7 +7,11 @@ namespace QuanLyDoAnNhanh.Models
 {
     public class QuanLyDBContext : DbContext
     {
-        public QuanLyDBContext() : base("MyConnectionString") { }
+        public QuanLyDBContext() : base("MyConnectionString") 
+        {
+            // Tắt automatic model compatibility check
+            Database.SetInitializer<QuanLyDBContext>(null);
+        }
         public DbSet<Account> Accounts { get; set; }
         public DbSet<DanhMuc> DanhMucs { get; set; }
         public DbSet<SanPham> SanPhams { get; set; }
