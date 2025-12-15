@@ -1,0 +1,75 @@
+﻿@model QuanLyDoAnNhanh.Models.Account
+
+@{
+    ViewBag.Title = "Tạo tài khoản mới";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h2 class="mb-4"><i class="fa-solid fa-user-plus"></i> Tạo tài khoản mới</h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        @using (Html.BeginForm("Create", "AdminAccounts", new {area = "Admin"}, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Tên đăng nhập *</label>
+                    @Html.TextBoxFor(m => m.TenDangNhap, new { @class = "form-control", required = "required" })
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Họ tên *</label>
+                    @Html.TextBoxFor(m => m.HoTen, new { @class = "form-control", required = "required" })
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Email *</label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email", required = "required" })
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Số điện thoại</label>
+                    @Html.TextBoxFor(m => m.SoDienThoai, new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Địa chỉ</label>
+                @Html.TextBoxFor(m => m.DiaChi, new { @class = "form-control" })
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Mật khẩu *</label>
+                    @Html.PasswordFor(m => m.MatKhau, new { @class = "form-control", required = "required" })
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label>Xác nhận mật khẩu *</label>
+                    <input type="password" name="XacNhanMK" class="form-control" required />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Vai trò *</label>
+                <select name="VaiTro" class="form-select" required>
+                    <option value="Customer">Customer</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-save"></i> Tạo tài khoản
+            </button>
+            <a href="@Url.Action("", "AdminAccounts")" class="btn btn-secondary ms-2">
+                <i class="fa-solid fa-arrow-left"></i> Quay lại
+            </a>
+        }
+    </div>
+
+

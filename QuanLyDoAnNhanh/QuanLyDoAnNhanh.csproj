@@ -146,11 +146,25 @@
     <Content Include="Content\font-awesome.min.css" />
     <Content Include="fonts\fontawesome-webfont.svg" />
     <Content Include="Global.asax" />
+    <Content Include="Img\05856179-c7b6-4347-99b4-0d8de5b5b06e.png" />
+    <Content Include="Img\09c02df0-12e1-4689-ab8e-517f307f8218.png" />
     <Content Include="Img\3.png" />
+    <Content Include="Img\851ee0f0-b88f-4e46-bafb-255ad683e75e.png" />
     <Content Include="Img\anime.jpg" />
+    <Content Include="Img\bb65590f-85e8-45a2-a9c7-bc860be70649.png" />
+    <Content Include="Img\bf920ef4-520b-49c8-a368-8a5617b7c343.png" />
+    <Content Include="Img\BurgerBoPhoMaiDacBiet.png" />
+    <Content Include="Img\cobmo5.png" />
+    <Content Include="Img\combo1.png" />
+    <Content Include="Img\combo2.png" />
+    <Content Include="Img\combo3.png" />
+    <Content Include="Img\combo4.png" />
+    <Content Include="Img\d73e4bc3-99fd-41f9-9349-3fc60168558c.png" />
     <Content Include="Img\default.jpg" />
     <Content Include="Img\Ga_ran.jpg" />
+    <Content Include="Img\meme_suynghi.jpg" />
     <Content Include="Img\PI.jpg" />
+    <Content Include="Img\sua.png" />
     <Content Include="Scripts\bootstrap.bundle.js" />
     <Content Include="Scripts\bootstrap.bundle.min.js" />
     <Content Include="Scripts\bootstrap.esm.js" />
@@ -179,6 +193,7 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\MenuController.cs" />
     <Compile Include="Controllers\OrderController.cs" />
+    <Compile Include="Controllers\PhanCongController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -252,6 +267,7 @@
     <Content Include="Areas\Admin\Views\AdminAccounts\ChangePassword.cshtml" />
     <Content Include="Areas\Admin\Views\AdminStatistics\ByMonth.cshtml" />
     <Content Include="Areas\Admin\Views\AdminStatistics\ByYear.cshtml" />
+    <Content Include="Img\meme_suynghi.webp" />
     <None Include="packages.config" />
     <Content Include="Views\Shared\_LayoutPage1.cshtml" />
     <Content Include="Scripts\bootstrap.min.js.map" />
@@ -275,7 +291,7 @@
     <Content Include="Views\Account\ForgotPassword.cshtml" />
     <Content Include="Views\Account\VerifyOTP.cshtml" />
     <Content Include="Views\Account\ResetPassword.cshtml" />
-    <Content Include="Views\Menu\ProductAjax.cshtml" />
+    <Content Include="Views\PhanCong\Index.cshtml" />
     <None Include="Properties\PublishProfiles\xu4nnh4n-001-site1 - Web Deploy.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

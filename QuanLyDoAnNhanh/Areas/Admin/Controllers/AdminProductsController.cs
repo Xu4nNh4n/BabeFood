@@ -195,7 +195,7 @@ namespace QuanLyDoAnNhanh.Areas.Admin.Controllers
                     sp.MoTa = sanpham.MoTa;
                     sp.DanhMucID = sanpham.DanhMucID;
 
-                    // Xử lý ảnh: ưu tiên file nếu có, không thì link
+                    // Xử lý ảnh: ưu tiên file nếu có, không thì link, không có gì thì giữ nguyên ảnh cũ
                     if (imageFile != null && imageFile.ContentLength > 0)
                     {
                         var fileName = Path.GetFileName(imageFile.FileName);
@@ -207,6 +207,7 @@ namespace QuanLyDoAnNhanh.Areas.Admin.Controllers
                     {
                         sp.HinhAnh = imageUrl;
                     }
+                    // Nếu không có file mới và không có URL mới, giữ nguyên ảnh hiện tại (sp.HinhAnh)
 
                     db.SaveChanges();
                     return RedirectToAction("Index");

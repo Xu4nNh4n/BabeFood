@@ -26,24 +26,36 @@ namespace QuanLyDoAnNhanh.Areas.Admin.Controllers
             //Tong san pham
             ViewBag.TongSanPham = db.SanPhams.Count();
 
-            //Tong don hang hom nay
+            //Tong don hang DA GIAO hom nay
             var tomorrow = today.AddDays(1);
             var yesterday = today.AddDays(-1);
-            ViewBag.TongDonHang = db.DonHangs.Where(item => item.NgayDat >= today && item.NgayDat <= tomorrow).Count();
-            double TongHomNay = db.DonHangs.Where(item => item.NgayDat >= today && item.NgayDat < tomorrow).Count();
-            double TongHomQua = db.DonHangs.Where(item => item.NgayDat >= yesterday && item.NgayDat < today).Count();
+            ViewBag.TongDonHang = db.DonHangs.Where(item => item.NgayDat >= today && item.NgayDat < tomorrow && item.TrangThai == "Đã Giao").Count();
+            double TongHomNay = db.DonHangs.Where(item => item.NgayDat >= today && item.NgayDat < tomorrow && item.TrangThai == "Đã Giao").Count();
+            double TongHomQua = db.DonHangs.Where(item => item.NgayDat >= yesterday && item.NgayDat < today && item.TrangThai == "Đã Giao").Count();
             double percentDonHang = 0;
 
             if (TongHomQua > 0) percentDonHang = ((TongHomNay - TongHomQua) / TongHomQua) * 100;
             else if (TongHomNay > 0) percentDonHang = 100;
             else percentDonHang = 0;
-            ViewBag.PercentDonHang = percentDonHang;
+            ViewBag.PercentDonHang = Math.Round(percentDonHang, 2);
 
             //Tong khach hang
             ViewBag.TongKhachHang = db.Accounts.Where(item => item.VaiTro == "Customer").Count();
 
+            // Đơn đã xác nhận (đang chờ giao)
+            ViewBag.DonDaXacNhan = db.DonHangs.Where(item => item.TrangThai == "Đã xác nhận").Count();
+
+            // Đơn đang giao hàng
+            ViewBag.DonDangGiao = db.DonHangs.Where(item => item.TrangThai == "Đang giao hàng").Count();
+
+            // DEBUG: Add all statuses for debugging
+            var allStatuses = db.DonHangs.GroupBy(d => d.TrangThai)
+                .Select(g => new { Status = g.Key, Count = g.Count() })
+                .ToList();
+            ViewBag.DebugStatuses = string.Join(", ", allStatuses.Select(s => $"'{s.Status}': {s.Count}"));
+
             //Doanh thu tháng
-            ViewBag.DoanhThuThang = db.DonHangs.Where(item => item.NgayDat.Month == today.Month && item.NgayDat.Year == today.Year).Where(item => item.TrangThai == "Đã giao").Sum(item => (decimal?)item.TongTien) ?? 0;
+            ViewBag.DoanhThuThang = db.DonHangs.Where(item => item.NgayDat.Month == today.Month && item.NgayDat.Year == today.Year).Where(item => item.TrangThai == "Đã Giao").Sum(item => (decimal?)item.TongTien) ?? 0;
 
 
             int month = today.Month;
@@ -51,7 +63,7 @@ namespace QuanLyDoAnNhanh.Areas.Admin.Controllers
 
             // Doanh thu tháng này
             decimal doanhThuThangNay = db.DonHangs
-                .Where(d => d.TrangThai == "Đã giao"
+                .Where(d => d.TrangThai == "Đã Giao"
                         && d.NgayDat.Month == month
                         && d.NgayDat.Year == year)
                 .Sum(d => (decimal?)d.TongTien) ?? 0;
@@ -59,7 +71,7 @@ namespace QuanLyDoAnNhanh.Areas.Admin.Controllers
             // Doanh thu tháng trước
             DateTime lastMonth = today.AddMonths(-1);
             decimal doanhThuThangTruoc = db.DonHangs
-                .Where(d => d.TrangThai == "Đã giao"
+                .Where(d => d.TrangThai == "Đã Giao"
                         && d.NgayDat.Month == lastMonth.Month
                         && d.NgayDat.Year == lastMonth.Year)
                 .Sum(d => (decimal?)d.TongTien) ?? 0;
@@ -109,5 +121,7 @@ namespace QuanLyDoAnNhanh.Areas.Admin.Controllers
 
             return Json(data, JsonRequestBehavior.AllowGet);
         }
+
+
     }
 }

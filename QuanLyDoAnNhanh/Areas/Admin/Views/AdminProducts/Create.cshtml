@@ -15,7 +15,7 @@
 
                     <!-- Tên sản phẩm -->
                     <div class="mb-3">
-                        @Html.LabelFor(m => m.TenSanPham)
+                        @Html.LabelFor(m => m.TenSanPham, "Tên sản phẩm")
                         @Html.TextBoxFor(m => m.TenSanPham, new { @class = "form-control", required = "required" })
                         <span class="text-danger">@Html.ValidationMessageFor(m => m.TenSanPham)</span>
                     </div>
@@ -32,14 +32,14 @@
 
                     <!-- Giá -->
                     <div class="mb-3">
-                        @Html.LabelFor(m => m.DonGia)
+                        @Html.LabelFor(m => m.DonGia, "Đơn giá")
                         @Html.TextBoxFor(m => m.DonGia, new { @class = "form-control", type = "number", min = "1", required = "required" })
                         <span class="text-danger">@Html.ValidationMessageFor(m => m.DonGia)</span>
                     </div>
 
                     <!-- Mô tả -->
                     <div class="mb-3">
-                        @Html.LabelFor(m => m.MoTa)
+                        @Html.LabelFor(m => m.MoTa, "Mô tả")
                         @Html.TextAreaFor(m => m.MoTa, new { @class = "form-control", rows = 4 })
                     </div>
 

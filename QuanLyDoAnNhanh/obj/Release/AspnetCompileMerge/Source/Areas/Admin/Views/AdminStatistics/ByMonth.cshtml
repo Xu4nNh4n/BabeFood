@@ -1,0 +1,104 @@
+﻿@model List<QuanLyDoAnNhanh.Models.MonthlyRevenue>
+
+@{
+    ViewBag.Title = "Thống kê theo tháng";
+}
+
+<div class="card shadow-sm p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fa-solid fa-calendar-days"></i> Thống kê doanh thu theo tháng</h2>
+        <div>
+            <label>Chọn năm:</label>
+            <select id="yearSelector" class="form-select" style="display: inline-block; width: auto;" onchange="changeYear()">
+                @foreach (var year in ViewBag.AvailableYears)
+                {
+                    <option value="@year" @(year == ViewBag.SelectedYear ? "selected" : "")>@year</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div><canvas id="monthlyChart" style="height: 400px;"></canvas></div>
+
+    <table class="table table-striped mt-4">
+        <thead>
+            <tr>
+                <th>Tháng</th>
+                <th class="text-end">Doanh thu</th>
+                <th class="text-center">Số đơn</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><strong>Tháng @item.Month/@item.Year</strong></td>
+                    <td class="text-end"><strong>@item.Revenue.ToString("N0")đ</strong></td>
+                    <td class="text-center">@item.OrderCount đơn</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr class="table-primary">
+                <td><strong>TỔNG CỘNG</strong></td>
+                <td class="text-end"><strong>@Model.Sum(x => x.Revenue).ToString("N0")đ</strong></td>
+                <td class="text-center"><strong>@Model.Sum(x => x.OrderCount) đơn</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <a href="@Url.Action("", "AdminStatistics")" class="btn btn-secondary mt-3">
+        <i class="fa-solid fa-arrow-left"></i> Quay lại
+    </a>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('monthlyChart').getContext('2d');
+        const data = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Select(m => new { month = $"T{m.Month}", revenue = m.Revenue, orders = m.OrderCount })));
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: data.map(d => d.month),
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: data.map(d => d.revenue),
+                    backgroundColor: 'rgba(255, 107, 107, 0.7)',
+                    borderColor: '#ff6b6b',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return 'Doanh thu: ' + context.parsed.y.toLocaleString('vi-VN') + 'đ';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString('vi-VN') + 'đ';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        function changeYear() {
+            const year = document.getElementById('yearSelector').value;
+            window.location.href = '/AdminStatistics/ByMonth?year=' + year;
+        }
+    </script>
+
+

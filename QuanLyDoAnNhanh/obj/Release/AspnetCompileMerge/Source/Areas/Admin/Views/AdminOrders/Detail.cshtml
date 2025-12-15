@@ -1,0 +1,214 @@
+﻿@model QuanLyDoAnNhanh.Models.DonHang
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+}
+
+<style>
+    .order-container {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        max-width: 1920px;
+        margin: auto;
+    }
+
+    .order-title {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    th {
+        width: 250px;
+        background: #f8f9fa;
+        font-weight: 600 !important;
+    }
+
+    /* Badge trạng thái */
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: 600;
+        color: white;
+    }
+
+    .waiting {
+        background: #ffb100;
+    }
+    /* Chờ xác nhận */
+    .confirmed {
+        background: #17a2b8;
+    }
+    /* Đã xác nhận */
+    .shipping {
+        background: #007bff;
+    }
+    /* Đang giao hàng */
+    .delivered {
+        background: #28a745;
+    }
+    /* Đã giao */
+    .cancelled {
+        background: #dc3545;
+    }
+    /* Đã hủy */
+    .TrangThai_edit {
+        border: none;
+        border-radius: 15px;
+        padding: 5px;
+    }
+</style>
+
+
+<div class="order-container">
+
+    <h2 class="order-title">Chi tiết đơn hàng</h2>
+
+    <!-- THÔNG TIN ĐƠN HÀNG -->
+    <table class="table table-bordered mb-4">
+        <tr>
+            <th>Mã đơn hàng</th>
+            <td>@Model.DonHangID</td>
+        </tr>
+
+        <tr>
+            <th>Khách hàng</th>
+            <td>@Model.KhachHang.HoTen</td>
+        </tr>
+
+        <tr>
+            <th>Số điện thoại</th>
+            <td>@Model.KhachHang.SoDienThoai</td>
+        </tr>
+
+        <tr>
+            <th>Ngày đặt</th>
+            <td>@Model.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+        </tr>
+
+        <tr>
+            <th>Trạng thái</th>
+            <td>
+                <select id="trangThaiSelect" class="form-control TrangThai_edit update-status" data-id="@Model.DonHangID" style="width: 200px;">
+                    @if (Model.TrangThai == "Chờ xác nhận")
+                    {
+                        <option value="@Model.TrangThai" selected>@Model.TrangThai</option>
+                        <option value="Đã xác nhận">Đã xác nhận</option>
+                    }
+                    else if (Model.TrangThai == "Đã xác nhận")
+                    {
+                        <option value="@Model.TrangThai" selected>@Model.TrangThai</option>
+                        <option value="Đang giao hàng">Đang giao hàng</option>
+                        <option value="Đã hủy">Đã hủy</option>
+                    }
+                    else if (Model.TrangThai == "Đang giao hàng")
+                    {
+                        <option value="@Model.TrangThai" selected>@Model.TrangThai</option>
+                        <option value="Đã giao">Đã giao</option>
+                        <option value="Đã hủy">Đã hủy</option>
+                    }
+                    else if (Model.TrangThai == "Đã giao")
+                    {
+                        <option value="@Model.TrangThai" selected>@Model.TrangThai</option>
+                    }
+                    else if (Model.TrangThai == "Đã hủy")
+                    {
+                        <option value="@Model.TrangThai" selected>@Model.TrangThai</option>
+                    }
+                </select>
+            </td>
+        </tr>
+
+        <tr>
+            <th>Tổng tiền</th>
+            <td><strong style="color:#d9534f;">@String.Format("{0:N0} đ", Model.TongTien)</strong></td>
+        </tr>
+    </table>
+
+
+    <!-- SẢN PHẨM TRONG ĐƠN -->
+    <h4 class="mt-4 mb-2" style="font-weight: 600;">Sản phẩm trong đơn</h4>
+
+    <table class="table table-striped table-bordered">
+        <thead style="background:#f1f1f1;">
+            <tr>
+                <th>Sản phẩm</th>
+                <th width="120">Số lượng</th>
+                <th width="180">Giá</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var sp in Model.ChiTiets)
+            {
+                <tr>
+                    <td>@sp.SanPham.TenSanPham</td>
+                    <td>@sp.SoLuong</td>
+                    <td>@String.Format("{0:N0} đ", sp.SanPham.DonGia)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a href="@Url.Action("", "AdminOrders")" class="btn btn-secondary mt-3">
+        ← Quay lại danh sách
+    </a>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(".update-status").change(function () {
+        var id = $(this).data("id");
+        var newStatus = $(this).val();
+
+        $.ajax({
+            url: '@Url.Action("UpdateTrangThai", "AdminOrders")',  // Đổi controller đúng của bạn
+            type: 'POST',
+            data: {
+                id: id,
+                trangThai: newStatus
+            },
+            success: function (res) {
+                if (res.success) {
+                    alert("Đã lưu trạng thái!");
+                    setTimeout(() => location.reload(), 300);
+                } else {
+                    alert("Lỗi: " + res.message);
+                    setTimeout(() => location.reload(), 300);
+                }
+            },
+            error: function () {
+                alert("Không thể kết nối server!");
+                setTimeout(() => location.reload(), 300);
+            }
+        });
+    });
+</script>
+<script>
+    function updateSelectColor() {
+        var select = $("#trangThaiSelect");
+        var value = select.val();
+
+        // Xóa tất cả màu cũ
+        select.removeClass("waiting confirmed shipping delivered cancelled");
+
+        // Thêm màu mới theo text
+        if (value === "Chờ xác nhận") select.addClass("waiting");
+        if (value === "Đã xác nhận") select.addClass("confirmed");
+        if (value === "Đang giao hàng") select.addClass("shipping");
+        if (value === "Đã giao") select.addClass("delivered");
+        if (value === "Đã hủy") select.addClass("cancelled");
+    }
+
+    // Khi đổi trạng thái → đổi màu ngay
+    $("#trangThaiSelect").change(function () {
+        updateSelectColor();
+    });
+
+    // Khi load trang → set màu đúng trạng thái hiện tại
+    $(document).ready(function () {
+        updateSelectColor();
+    });
+</script>
+

@@ -1,0 +1,224 @@
+﻿@{
+    ViewBag.Title = "Phân Công Công Việc";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<style>
+    .work-header {
+        background: #f8f9fa;
+        padding: 30px;
+        margin-bottom: 30px;
+        border-left: 5px solid #ff6b6b;
+    }
+    
+    .work-header h2 {
+        margin: 0 0 10px 0;
+        color: #333;
+    }
+    
+    .work-header p {
+        margin: 0;
+        color: #666;
+    }
+    
+    .member-section {
+        background: white;
+        padding: 25px;
+        margin-bottom: 25px;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+    }
+    
+    .member-section h3 {
+        color: #ff6b6b;
+        margin: 0 0 5px 0;
+        font-size: 1.5rem;
+    }
+    
+    .member-section h4 {
+        color: #495057;
+        margin: 0 0 15px 0;
+        font-size: 1.1rem;
+        font-weight: normal;
+    }
+    
+    .badge-workload {
+        display: inline-block;
+        background: #ff6b6b;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 0.9rem;
+        margin-left: 10px;
+    }
+    
+    .section-title {
+        font-weight: 600;
+        color: #333;
+        margin: 20px 0 10px 0;
+        padding-bottom: 5px;
+        border-bottom: 2px solid #ff6b6b;
+    }
+    
+    .work-list {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0;
+    }
+    
+    .work-list li {
+        padding: 8px 0;
+        padding-left: 25px;
+        position: relative;
+    }
+    
+    .work-list li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #28a745;
+        font-weight: bold;
+    }
+    
+    .summary-box {
+        background: #e7f3ff;
+        padding: 20px;
+        margin-top: 30px;
+        border-radius: 8px;
+        text-align: center;
+    }
+    
+    .summary-box h3 {
+        margin: 0 0 15px 0;
+        color: #ff6b6b;
+    }
+    
+    .stats {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+    
+    .stat-item {
+        text-align: center;
+        margin: 10px;
+    }
+    
+    .stat-item strong {
+        display: block;
+        font-size: 2rem;
+        color: #ff6b6b;
+    }
+    
+    .stat-item span {
+        color: #666;
+    }
+</style>
+
+<div class="container">
+    <!-- Thành viên 1: Nguyễn Xuân Nhân -->
+    <div class="member-section">
+        <h3>NGUYỄN XUÂN NHÂN - 2001230602</h3>
+        <h4>Trách nhiệm: Models, Controllers khách hàng, Layout & UI khách hàng </h4>
+        <p><strong>Mức độ hoàn thành:</strong> ✅ 100%</p>
+        
+        <div class="section-title">Models</div>
+        <ul class="work-list">
+            <li>Account, DanhMuc, SanPham, DonHang, DonHangChiTiet, GioHang, GioHangChiTiet, PhuongThucThanhToan, ResetPasswordToken</li>
+            <li>Validation: email unique, password hash, price/stock check, order workflow, token expiry</li>
+        </ul>
+
+        <div class="section-title">Controllers Khách Hàng và View Khách Hàng</div>
+        <ul class="work-list">
+            <li><strong>HomeController</strong> – Trang chủ, banner, featured products</li>
+            <li><strong>AboutController</strong> – Giới thiệu cửa hàng</li>
+            <li><strong>AccountController</strong> – Đăng ký/đăng nhập, profile, quên mật khẩu</li>
+            <li>
+                <strong>MenuController</strong> – Chi tiết sản phẩm
+            </li>
+            <li><strong>CartController</strong> – Quản lý giỏ hàng, thêm/sửa/xóa, và các thứ</li>
+            <li><strong>CheckoutController</strong> – Thanh toán, tạo đơn, email xác nhận</li>
+            <li><strong>OrderController</strong> – Lịch sử đơn hàng, chi tiết đơn</li>
+            <li><strong>View </strong> – xử lý các view tương ứng cho từng controller</li>
+        </ul>
+
+        <div class="section-title">Layout</div>
+        <ul class="work-list">
+            <li><strong>_Layout.cshtml</strong> – Header/navbar, search, cart, footer</li>
+            <li><strong>_LayoutPageAdmin.cshtml</strong> – Sidebar, header admin, breadcrumb, page content</li>
+        </ul>
+
+        <div class="section-title">Views & UI Khách Hàng</div>
+        <ul class="work-list">
+            <li>Home, Menu (detail), Cart, Checkout, Account, Order, About</li>
+        </ul>
+    </div>
+
+    <!-- Thành viên 2: Nguyễn Xuân Trường -->
+    <div class="member-section">
+        <h3>NGUYỄN XUÂN TRƯỜNG - 2001231014</h3>
+        <h4>Trách nhiệm: DTO, API, Admin Accounts & Statistics</h4>
+        <p><strong>Mức độ hoàn thành:</strong> ✅ 100%</p>
+
+        <div class="section-title">DTO Models</div>
+        <ul class="work-list">
+            <li><strong>ProductsDTO</strong> – mapping, JSON serialization</li>
+            <li><strong>MonthlyRevenue</strong> – revenue calculation</li>
+        </ul>
+        <div class="section-title">Controllers Khách Hàng</div>
+        <ul class="work-list">
+            <li><strong>MenuController</strong> – danh sách sản phẩm bằng API</li>
+        </ul>
+            <div class="section-title">APIProductsController</div>
+            <ul class="work-list">
+                <li>
+                    Xử lý các việc API publish (GET) cho sản phẩm
+                </li>
+                <li>làm tất cả những việc liên quan tới APIProductsController và giao diện menu</li>
+            </ul>
+
+            <div class="section-title">Admin Controllers</div>
+            <ul class="work-list">
+                <li><strong>AdminAccountsController</strong> – CRUD account, đổi mật khẩu, và chỉnh role admin/khách</li>
+                <li><strong>AdminStatisticsController</strong> – Dashboard, revenue charts, top products, order stats</li>
+            </ul>
+
+            <div class="section-title">Admin Views</div>
+            <ul class="work-list">
+                <li>Account danh sách/ thông tin/ sửa / thêm/ xóa , và giao diện của thống kế </li>
+            </ul>
+    </div>
+
+    <!-- Thành viên 3: Phùng Quan Quy -->
+    <div class="member-section">
+        <h3>PHÙNG QUAN QUY - 2001230740</h3>
+        <h4>Trách nhiệm: Admin Controllers, Testing, Admin UI </h4>
+        <p><strong>Mức độ hoàn thành:</strong> ✅ 100%</p>
+
+        <div class="section-title">Admin Controllers</div>
+        <ul class="work-list">
+            <li><strong>AdminProductsController</strong> – CRUD sản phẩm, danh sách sản phẩm, paging, ...</li>
+            <li><strong>AdminCategoriesController</strong> – CRUD danh mục</li>
+            <li><strong>AdminOrdersController</strong> – Xem đơn, cập nhật trạng thái</li>
+        </ul>
+
+        <div class="section-title">Testing & QA</div>
+        <ul class="work-list">
+            <li>Kiểm thử chức năng và kiểm thử tích hợp</li>
+            <li>Phát hiện, theo dõi lỗi và kiểm tra dữ liệu đầu vào</li>
+            <li>Thử nghiệm và báo cáo lỗi để sửa chữa</li>
+        </ul>
+
+        <div class="section-title">Admin Views</div>
+        <ul class="work-list">
+            <li>sản phẩm, danh mục, đơn hàng CRUD</li>
+            <li>Dashboard: tổng quan đơn hàng, sản phẩm, và danh mục</li>
+            <li>UI/UX: Giao diện quản trị (sản phẩm, danh mục, đơn hàng), bảng dữ liệu, xác thực biểu mẫu</li>
+        </ul>
+        <div class="section-title">Báo cáo</div>
+        <ul class="work-list">
+            <li>báo cáo video</li>
+        </ul>
+    </div>
+
+</div>

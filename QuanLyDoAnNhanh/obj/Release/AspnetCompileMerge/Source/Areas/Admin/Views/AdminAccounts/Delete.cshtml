@@ -1,0 +1,36 @@
+﻿@model QuanLyDoAnNhanh.Models.Account
+@{
+    ViewBag.Title = "Xóa tài khoản";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4 text-center">
+        <h2 class="mb-4 text-danger"><i class="fa-solid fa-triangle-exclamation"></i> Xác nhận xóa tài khoản</h2>
+
+        <div class="alert alert-warning">
+            <strong>Cảnh báo:</strong> Bạn có chắc chắn muốn xóa tài khoản này không? Hành động này không thể hoàn tác!
+        </div>
+
+        <div class="card-body text-start">
+            <p><strong>ID:</strong> @Model.AccountID</p>
+            <p><strong>Tên đăng nhập:</strong> @Model.TenDangNhap</p>
+            <p><strong>Họ tên:</strong> @Model.HoTen</p>
+            <p><strong>Email:</strong> @Model.Email</p>
+            <p><strong>Vai trò:</strong> @Model.VaiTro</p>
+        </div>
+
+        @using (Html.BeginForm("DeleteConfirmed", "AdminAccounts",new {area = "Admin"}, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("id", Model.AccountID)
+
+            <button type="submit" class="btn btn-danger">
+                <i class="fa-solid fa-trash"></i> Xác nhận xóa
+            </button>
+            <a href="@Url.Action("", "AdminAccounts")" class="btn btn-secondary ms-2">
+                <i class="fa-solid fa-times"></i> Hủy
+            </a>
+        }
+    </div>
+</div>
+

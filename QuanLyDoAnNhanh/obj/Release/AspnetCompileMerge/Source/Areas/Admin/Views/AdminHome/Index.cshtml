@@ -1,0 +1,495 @@
+﻿@model List<QuanLyDoAnNhanh.Models.DonHang>
+@{
+    ViewBag.Title = "Trang chủ";
+}
+<style>
+    /* Stats Cards */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            opacity: 0.1;
+        }
+
+        .stat-card.red::before {
+            background: radial-gradient(circle, #ff6b6b, transparent);
+        }
+
+        .stat-card.blue::before {
+            background: radial-gradient(circle, #3498db, transparent);
+        }
+
+        .stat-card.green::before {
+            background: radial-gradient(circle, #27ae60, transparent);
+        }
+
+        .stat-card.orange::before {
+            background: radial-gradient(circle, #f39c12, transparent);
+        }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+
+    .stat-card.red .stat-icon {
+        background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+        color: white;
+    }
+
+    .stat-card.blue .stat-icon {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+    }
+
+    .stat-card.green .stat-icon {
+        background: linear-gradient(135deg, #27ae60, #229954);
+        color: white;
+    }
+
+    .stat-card.orange .stat-icon {
+        background: linear-gradient(135deg, #f39c12, #e67e22);
+        color: white;
+    }
+
+    .stat-card.purple::before {
+        background: radial-gradient(circle, #9b59b6, transparent);
+    }
+
+    .stat-card.purple .stat-icon {
+        background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        color: white;
+    }
+
+    .stat-card.cyan::before {
+        background: radial-gradient(circle, #1abc9c, transparent);
+    }
+
+    .stat-card.cyan .stat-icon {
+        background: linear-gradient(135deg, #1abc9c, #16a085);
+        color: white;
+    }
+
+    .stat-label {
+        color: #7f8c8d;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c3e50;
+    }
+
+    .stat-change {
+        font-size: 0.85rem;
+        margin-top: 10px;
+    }
+
+        .stat-change.up {
+            color: #27ae60;
+        }
+
+        .stat-change.down {
+            color: #e74c3c;
+        }
+
+    /* Category */
+    .categories-top-grid {
+        display: grid;
+        grid-template-columns: 1fr; /* 2 phần cho danh mục, 1 phần cho top sản phẩm */
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .category-card {
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .category-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+        }
+
+    .category-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .category-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #ff6b6b;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .category-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .category-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: #f8f9fa;
+        font-weight: 500;
+        color: #333;
+        transition: background 0.3s, transform 0.2s;
+        cursor: pointer;
+    }
+
+        .category-item:hover {
+            background: #ff6b6b;
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+    .category-name {
+        font-size: 1rem;
+    }
+
+    .category-count {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .empty-category {
+        text-align: center;
+        color: #aaa;
+        font-style: italic;
+        padding: 15px 0;
+    }
+
+    /* Recent Orders */
+    .recent-orders {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .data-table th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .data-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+    /* Product column truncate */
+    .product-truncate {
+        max-width: 300px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: inline-block;
+    }
+
+    .status-badge {
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-success {
+        background: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .status-cancelled {
+        background: #f8d7da;
+        color: #842029;
+    }
+
+    .btn-sm {
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-view {
+        background: #3498db;
+        color: white;
+    }
+
+    /* Top Products */
+    .top-products {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .product-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 0;
+        border-bottom: 1px solid #ecf0f1;
+    }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+    .product-rank {
+        width: 30px;
+        height: 30px;
+        background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+    }
+
+    .product-img {
+        width: 50px;
+        height: 50px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .product-info {
+        flex: 1;
+    }
+
+    .product-name {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 3px;
+    }
+
+    .product-sales {
+        color: #7f8c8d;
+        font-size: 0.9rem;
+    }
+
+    .product-revenue {
+        font-weight: 700;
+        color: #27ae60;
+    }
+</style>
+
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card red">
+        <div class="stat-icon"><i class="fa-solid fa-bowl-food"></i></div>
+        <div class="stat-label">Tổng sản phẩm</div>
+        <div class="stat-value">@(ViewBag.TongSanPham ?? 0)</div>
+        <div class="stat-change up">
+
+        </div>
+    </div>
+
+    <div class="stat-card blue">
+        <div class="stat-icon"><i class="fa-solid fa-receipt"></i></div>
+        <div class="stat-label">Đơn hàng hôm nay</div>
+        <div class="stat-value">@(ViewBag.TongDonHang ?? 0)</div>
+        <div class="stat-change up">
+            <i class="fa-solid fa-arrow-up"></i> @ViewBag.PercentDonHang% so với hôm qua
+        </div>
+    </div>
+
+    <div class="stat-card green">
+        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-label">Khách hàng</div>
+        <div class="stat-value">@(ViewBag.TongKhachHang ?? 0)</div>
+
+    </div>
+
+    <div class="stat-card purple">
+        <div class="stat-icon"><i class="fa-solid fa-check-circle"></i></div>
+        <div class="stat-label">Đơn đã xác nhận</div>
+        <div class="stat-value">@(ViewBag.DonDaXacNhan ?? 0)</div>
+    </div>
+
+    <div class="stat-card cyan">
+        <div class="stat-icon"><i class="fa-solid fa-truck"></i></div>
+        <div class="stat-label">Đơn đang giao</div>
+        <div class="stat-value">@(ViewBag.DonDangGiao ?? 0)</div>
+    </div>
+
+    <div class="stat-card orange">
+        <div class="stat-icon"><i class="fa-solid fa-money-bill"></i></div>
+        <div class="stat-label">Doanh thu tháng này</div>
+        <div class="stat-value">@((ViewBag.DoanhThuThang ?? 0).ToString("N0"))đ</div>
+        <div class="stat-change up">
+            <i class="fa-solid fa-arrow-up"></i> @ViewBag.PercentDoanhThu% so với tháng trước
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<!-- Danh mục sản phẩm -->
+<div class="categories-top-grid">
+
+    <!-- BIỂU ĐỒ BÊN TRÁI -->
+    <div class="category-card">
+        <h3 class="category-title">
+            <i class="fa-solid fa-chart-column"></i> Thống kê 7 ngày gần nhất
+        </h3>
+
+        <!-- khung cố định để Chart không bị kéo dài -->
+        <div style="height: 300px;">
+            <canvas id="simpleChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<!-- Top sản phẩm bán chạy -->
+<!-- Recent Orders -->
+<div class="recent-orders">
+    <h3 class="chart-title" style="margin-bottom: 20px;">
+        <i class="fa-solid fa-clock-rotate-left"></i> Đơn hàng gần đây
+    </h3>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Sản phẩm</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+
+                    <tr>
+                        <td>@item.DonHangID</td>
+                        <td>@item.KhachHang.HoTen</td>
+                        <td>
+                            @{
+                                var MonAn = item.ChiTiets.Select(i => i.SoLuong > 1 ? i.SanPham.TenSanPham + " (x" + i.SoLuong + ")" : i.SanPham.TenSanPham);
+                                var MonAnList = string.Join(", ", MonAn);
+                            }
+                            <span class="product-truncate" title="@MonAnList">@MonAnList</span>
+                        </td>
+                        <td>@item.TongTien VNĐ</td>
+                        <td><span class="status-badge status-pending">@item.TrangThai</span></td>
+                        <td><a class="btn-sm btn-view" href="/Admin/AdminOrders/Detail/@item.DonHangID">Xem</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+fetch('@Url.Action("GetLast7Days", "AdminHome")')
+    .then(res => res.json())
+    .then(data => {
+        console.log(data);
+
+        const ctx = document.getElementById("simpleChart").getContext("2d");
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: data.map(x => x.date),
+                datasets: [{
+                    label: 'Đơn hàng',
+                    data: data.map(x => x.orders),
+                    backgroundColor: 'rgba(255, 107, 107, 0.5)',
+                    borderColor: '#ff6b6b',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    })
+    .catch(err => console.error("Lỗi API:", err));
+</script>
+<script>
+    setInterval(function () {
+        location.reload();
+    }, 60000); // 60000 ms = 1 phút
+</script>
